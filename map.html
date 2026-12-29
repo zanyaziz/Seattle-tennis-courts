@@ -88,7 +88,7 @@
     <span><span class="dot" style="background:#38bdf8"></span>Indoor</span>
     <span><span class="dot" style="background:#84cc16"></span>Outdoor</span>
     <span><span class="dot" style="background:#f59e0b"></span>Indoor + outdoor</span>
-    <span id="count"></span><span>Hover a dot for facility name · click a dot to jump to its card</span>
+    <span id="count"></span><span>Hover a dot for facility name · click a dot or a card to select that facility</span>
   </div>
 
   <div class="layout">
@@ -113,6 +113,21 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
 let facilities = [];
 let markers = new Map();
 let layer = L.layerGroup().addTo(map);
+let selectedFacility = null;
+let selectedMarker = null;
+const markerColors = {indoor:'#38bdf8', outdoor:'#84cc16', both:'#f59e0b'};
+function defaultMarkerStyle(facility) {
+  return {radius: 9, color: '#ffffff', weight: 2, fillColor: markerColors[facility.indoor_outdoor] || '#e2e8f0', fillOpacity: 0.95};
+}
+function closeAllTooltips(except) {
+  markers.forEach(marker => { if (marker !== except) marker.closeTooltip(); });
+  map.closePopup();
+}
+function openOnlyTooltip(marker) {
+  closeAllTooltips(marker);
+  marker.bringToFront();
+  marker.openTooltip();
+}
 
 function lightedLabel(value) {
   if (value === true) return 'Lighted';
@@ -161,16 +176,44 @@ function facilityLinks(facility) {
   if (reservations) links.push(`<a href="${esc(reservations)}" target="_blank" rel="noopener">Reservations ↗</a>`);
   return links.length ? `<div class="facility-links">${links.join('')}</div>` : '';
 }
-function jumpToFacilityCard(facility) {
+// Single selection path for both dot clicks and card clicks, so the card
+// highlight, list order, pin highlight and tooltip can never drift apart.
+function selectFacility(facility, source) {
   const list = $('list');
   const card = list.querySelector(`.item[data-index="${facilities.indexOf(facility)}"]`);
-  if (!card) return;
+  const marker = markers.get(facility);
+
+  // Clear the previous selection: card highlight, pin style, all tooltips.
   list.querySelectorAll('.item.selected').forEach(el => el.classList.remove('selected'));
-  list.prepend(card);
-  card.classList.add('selected');
-  list.scrollTop = 0;
-  card.scrollIntoView({behavior:'smooth', block:'start'});
-  card.focus({preventScroll:true});
+  if (selectedMarker && selectedFacility) selectedMarker.setStyle(defaultMarkerStyle(selectedFacility));
+  closeAllTooltips(null);
+
+  selectedFacility = facility;
+  selectedMarker = marker || null;
+
+  // Highlight the card and move it to the top of the list.
+  if (card) {
+    list.prepend(card);
+    card.classList.add('selected');
+    list.scrollTop = 0;
+    if (source === 'dot') card.scrollIntoView({behavior:'smooth', block:'start'});
+    card.focus({preventScroll:true});
+  }
+
+  // Highlight the pin and show only this facility's tooltip.
+  if (marker) {
+    marker.setStyle({radius: 13, color: '#0ea5e9', weight: 4, fillOpacity: 1});
+    marker.bringToFront();
+    if (source === 'card') {
+      map.flyTo([facility.lat, facility.lng], Math.max(map.getZoom(), 13));
+      // Open after the flight; re-check selection so a rapid second click
+      // doesn't leave the previous facility's tooltip open.
+      setTimeout(() => { if (selectedFacility === facility) openOnlyTooltip(marker); }, 500);
+      if (window.innerWidth <= 850) $('map').scrollIntoView({behavior:'smooth'});
+    } else {
+      openOnlyTooltip(marker);
+    }
+  }
 }
 function matches(facility) {
   const query = $('search').value.trim().toLowerCase();
@@ -193,17 +236,15 @@ function render() {
   const shown = facilities.filter(matches);
   layer.clearLayers();
   markers = new Map();
-  const colors = {indoor:'#38bdf8', outdoor:'#84cc16', both:'#f59e0b'};
+  selectedFacility = null;
+  selectedMarker = null;
+  map.closePopup();
   const bounds = [];
 
   shown.forEach(facility => {
     if (!Number.isFinite(facility.lat) || !Number.isFinite(facility.lng)) return;
     const marker = L.circleMarker([facility.lat, facility.lng], {
-      radius: 9,
-      color: '#ffffff',
-      weight: 2,
-      fillColor: colors[facility.indoor_outdoor] || '#e2e8f0',
-      fillOpacity: 0.95,
+      ...defaultMarkerStyle(facility),
       interactive: true,
       bubblingMouseEvents: false
     });
@@ -211,9 +252,15 @@ function render() {
       `<b>${esc(facility.name)}</b>`,
       {direction: 'top', offset: [0, -10], opacity: 0.97, className: 'facility-tip', sticky: false}
     );
-    marker.on('mouseover', () => { marker.bringToFront(); marker.openTooltip(); });
-    marker.on('mouseout', () => marker.closeTooltip());
-    marker.on('click', () => jumpToFacilityCard(facility));
+    // Hover shows one tooltip at a time; leaving a non-selected pin
+    // restores the selected facility's tooltip instead of stacking.
+    marker.on('mouseover', () => openOnlyTooltip(marker));
+    marker.on('mouseout', () => {
+      if (facility === selectedFacility) return;
+      marker.closeTooltip();
+      if (selectedMarker) openOnlyTooltip(selectedMarker);
+    });
+    marker.on('click', () => selectFacility(facility, 'dot'));
     marker.addTo(layer);
     markers.set(facility, marker);
     bounds.push([facility.lat, facility.lng]);
@@ -238,11 +285,8 @@ function render() {
     const open = event => {
       if (event && event.target.closest('a')) return;
       const facility = facilities[Number(item.dataset.index)];
-      const marker = markers.get(facility);
-      if (!marker) return;
-      map.flyTo([facility.lat, facility.lng], Math.max(map.getZoom(), 13));
-      setTimeout(() => marker.openTooltip(), 450);
-      if (window.innerWidth <= 850) $('map').scrollIntoView({behavior:'smooth'});
+      if (!facility) return;
+      selectFacility(facility, 'card');
     };
     item.addEventListener('click', open);
     item.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); } });
