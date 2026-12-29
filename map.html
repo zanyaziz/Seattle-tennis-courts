@@ -42,6 +42,36 @@
   .leaflet-popup-content p{margin:5px 0}
   .error{background:#7f1d1d;border-radius:10px;padding:12px}
   footer{color:#94a3b8;font-size:13px;padding:4px 0 24px}
+
+  .nearest-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+  button{padding:10px 16px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:#e2e8f0;font:inherit;font-weight:600;cursor:pointer}
+  button:hover{background:#263449}
+  button.primary{background:#0369a1;border-color:#38bdf8;color:#fff}
+  button.primary:hover{background:#0284c7}
+  button:disabled{opacity:.55;cursor:wait}
+  .nearest-panel{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:14px;margin:0 0 12px}
+  .nearest-panel[hidden]{display:none}
+  .nearest-panel p{margin:0 0 12px;color:#cbd5e1;font-size:14px;line-height:1.5}
+  .player-rows{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .player-row{display:flex;flex-direction:column;gap:5px}
+  .player-controls{display:flex;gap:6px}
+  .player-controls input{flex:1;min-width:0}
+  .player-controls button{padding:9px 10px;font-size:13px;white-space:nowrap}
+  .row-status{font-size:12px;min-height:15px;color:#94a3b8}
+  .row-status.error-text{color:#fca5a5}
+  .row-status.ok-text{color:#86efac}
+  .nearest-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  #nearest-status{font-size:14px;color:#cbd5e1}
+  .distance-badge{display:inline-block;border:1px solid #38bdf8;background:#0c2a42;border-radius:999px;padding:2px 9px;margin:4px 0 2px;font-size:12.5px;color:#bae6fd;font-weight:600}
+  .item.nearest-top{box-shadow:inset 0 0 0 2px #84cc16}
+  .nearest-flag{display:inline-block;border:1px solid #84cc16;background:#1a2e05;border-radius:999px;padding:2px 9px;margin:4px 6px 2px 0;font-size:12.5px;color:#bef264;font-weight:700}
+  .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,.72);display:flex;align-items:center;justify-content:center;padding:18px;z-index:2000}
+  .modal-backdrop[hidden]{display:none}
+  .modal{background:#1e293b;border:1px solid #475569;border-radius:14px;max-width:440px;width:100%;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+  .modal h2{margin:0 0 10px;font-size:20px}
+  .modal p{color:#cbd5e1;line-height:1.55;font-size:14.5px}
+  .modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  @media(max-width:850px){.player-rows{grid-template-columns:1fr}.player-controls{flex-wrap:wrap}.player-controls input{flex:1 1 100%}}
   @media(max-width:850px){.layout{grid-template-columns:1fr}#map{height:58vh;min-height:400px}#list{max-height:none}select,input,input[type=search]{min-width:0;width:100%}.filters label{flex:1 1 150px}}
 </style>
 </head>
@@ -84,6 +114,32 @@
     <label>City<select id="city"><option value="">All cities</option></select></label>
   </section>
 
+
+  <div class="nearest-bar">
+    <button id="nearest-toggle" type="button" aria-expanded="false" aria-controls="nearest-panel">Find nearest courts</button>
+    <span id="nearest-summary" class="sub" aria-live="polite"></span>
+  </div>
+  <section id="nearest-panel" class="nearest-panel" aria-label="Find nearest courts" hidden>
+    <p>Enter 1 to 4 player addresses (for example, where each player is coming from), then sort every court by the <strong>lowest average straight-line distance</strong> to those players. Distances are as-the-crow-flies miles, not driving time. You can also fill in your own location with your browser's GPS.</p>
+    <div class="player-rows" id="player-rows"></div>
+    <div class="nearest-actions">
+      <button id="nearest-apply" class="primary" type="button">Sort by nearest</button>
+      <button id="nearest-reset" type="button">Clear / reset sort</button>
+      <span id="nearest-status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <div id="gps-modal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="gps-modal-title" aria-describedby="gps-modal-text">
+      <h2 id="gps-modal-title">Use your current location?</h2>
+      <p id="gps-modal-text">This page would like to use your device's GPS / browser location to fill in your player location, so courts can be sorted by average distance. Your browser will ask for permission next. Your choice (and the addresses you enter) is saved in a cookie on this device so you are not asked every visit. Your location is only used in your browser to sort the list.</p>
+      <div class="modal-actions">
+        <button id="gps-allow" class="primary" type="button">Allow location</button>
+        <button id="gps-decline" type="button">Not now</button>
+      </div>
+    </div>
+  </div>
+
   <div class="legend">
     <span><span class="dot" style="background:#38bdf8"></span>Indoor</span>
     <span><span class="dot" style="background:#84cc16"></span>Outdoor</span>
@@ -96,7 +152,7 @@
     <section id="list" aria-label="Facility list"></section>
   </div>
   <footer>
-    <p>Facility details were compiled from city, parks and club sources. Pins are approximate where marked in the data; lighting or court counts shown as unknown were not reliably published. Cost filter: Free = truly free walk-on (incl. school/university outdoor courts and parks with only optional reservations); Paid = reservation/payment required; Private clubs = paid plus membership/subscription or residents-only, shown only when selected. Confirm hours, access and reservations with the facility before going. Map © OpenStreetMap contributors.</p>
+    <p>Facility details were compiled from city, parks and club sources. Pins are approximate where marked in the data; lighting or court counts shown as unknown were not reliably published. Cost filter: Free = truly free walk-on (incl. school/university outdoor courts and parks with only optional reservations); Paid = reservation/payment required; Private clubs = paid plus membership/subscription or residents-only, shown only when selected. Confirm hours, access and reservations with the facility before going. "Find nearest courts" distances are straight-line (haversine) miles averaged across the player locations entered, not driving distance or time; addresses are geocoded with OpenStreetMap Nominatim. Map © OpenStreetMap contributors.</p>
   </footer>
 </main>
 
@@ -215,6 +271,274 @@ function selectFacility(facility, source) {
     }
   }
 }
+
+// ---- Find nearest courts: player locations, GPS popup, cookie, sorting ----
+const PREF_COOKIE = 'nearestCourtsPrefs';
+let playerPoints = [null, null, null, null]; // {lat, lng, label, source} per player row
+let sortActive = false;
+let sortPlayers = []; // snapshot of points used for the current sort
+let gpsTargetRow = 0;
+
+function readPrefs() {
+  const match = document.cookie.split('; ').find(row => row.startsWith(PREF_COOKIE + '='));
+  if (!match) return {};
+  try { return JSON.parse(decodeURIComponent(match.slice(PREF_COOKIE.length + 1))); }
+  catch (e) { return {}; }
+}
+function savePrefs(patch) {
+  const prefs = {...readPrefs(), ...patch};
+  const value = encodeURIComponent(JSON.stringify(prefs));
+  document.cookie = `${PREF_COOKIE}=${value}; max-age=${180 * 24 * 60 * 60}; path=/; SameSite=Lax`;
+  return prefs;
+}
+function savedAddresses() {
+  return [0, 1, 2, 3].map(i => {
+    const input = $('player-address-' + i);
+    const point = playerPoints[i];
+    // GPS rows save their coordinates (only set after the user allowed GPS);
+    // typed rows save the address text.
+    if (point && point.source === 'gps') return {gps: [point.lat, point.lng]};
+    const text = input ? input.value.trim() : '';
+    return text ? {address: text} : null;
+  });
+}
+function persistAddresses() { savePrefs({players: savedAddresses()}); }
+
+function haversineMiles(a, b) {
+  const R = 3958.8, toRad = d => d * Math.PI / 180;
+  const dLat = toRad(b.lat - a.lat), dLng = toRad(b.lng - a.lng);
+  const h = Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+function facilityDistances(facility) {
+  if (!sortActive || !sortPlayers.length) return null;
+  if (!Number.isFinite(facility.lat) || !Number.isFinite(facility.lng)) return null;
+  const perPlayer = sortPlayers.map(p => haversineMiles(p.point, facility));
+  const avg = perPlayer.reduce((sum, d) => sum + d, 0) / perPlayer.length;
+  return {avg, perPlayer};
+}
+function distanceBadge(facility, isTop) {
+  if (!sortActive) return '';
+  const d = facilityDistances(facility);
+  const flag = isTop ? '<span class="nearest-flag">Nearest on average</span>' : '';
+  if (!d) return flag + '<span class="distance-badge">Distance unknown</span>';
+  const parts = d.perPlayer.map((dist, i) => `P${sortPlayers[i].row + 1} ${dist.toFixed(1)}`).join(' · ');
+  return flag + `<span class="distance-badge">Avg ${d.avg.toFixed(1)} mi straight-line · ${parts}</span>`;
+}
+
+function setRowStatus(i, text, kind) {
+  const el = $('player-status-' + i);
+  if (!el) return;
+  el.textContent = text || '';
+  el.className = 'row-status' + (kind ? ' ' + kind + '-text' : '');
+}
+
+async function geocodeAddress(query) {
+  let q = query.trim();
+  if (!/(,\s*(wa|washington)\b|\bwa\s*\d{5}\b|\b\d{5}\b)/i.test(q)) q += ', WA';
+  const url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=us' +
+    '&viewbox=-123.2,48.2,-121.2,46.9&bounded=0&q=' + encodeURIComponent(q);
+  const response = await fetch(url, {headers: {'Accept': 'application/json'}});
+  if (!response.ok) throw new Error('geocoder returned ' + response.status);
+  const results = await response.json();
+  if (!Array.isArray(results) || !results.length) return null;
+  // Prefer a Washington result inside the Seattle-area viewbox.
+  const inArea = r => {
+    const lat = parseFloat(r.lat), lng = parseFloat(r.lon);
+    return lat >= 46.9 && lat <= 48.2 && lng >= -123.2 && lng <= -121.2;
+  };
+  const pick = results.find(r => /washington/i.test(r.display_name || '') && inArea(r)) ||
+               results.find(inArea) || results[0];
+  return {lat: parseFloat(pick.lat), lng: parseFloat(pick.lon), label: pick.display_name || q};
+}
+
+function buildPlayerRows() {
+  $('player-rows').innerHTML = [0, 1, 2, 3].map(i => `
+    <div class="player-row">
+      <label for="player-address-${i}">Player ${i + 1} address${i === 0 ? ' (you)' : ''}</label>
+      <div class="player-controls">
+        <input id="player-address-${i}" type="text" autocomplete="street-address"
+               placeholder="${i === 0 ? 'Your address, or use GPS →' : 'Address or city, e.g. Bellevue'}">
+        <button type="button" data-gps-row="${i}">Use my location</button>
+        <button type="button" data-clear-row="${i}" aria-label="Clear player ${i + 1}">Clear</button>
+      </div>
+      <div class="row-status" id="player-status-${i}" aria-live="polite"></div>
+    </div>`).join('');
+
+  [0, 1, 2, 3].forEach(i => {
+    $('player-address-' + i).addEventListener('input', () => {
+      // Editing the text invalidates any previously resolved point for the row.
+      if (playerPoints[i] && playerPoints[i].source === 'gps') playerPoints[i] = null;
+      else if (playerPoints[i]) playerPoints[i] = null;
+      setRowStatus(i, '');
+    });
+    $('player-address-' + i).addEventListener('keydown', event => {
+      if (event.key === 'Enter') { event.preventDefault(); applyNearestSort(); }
+    });
+  });
+  document.querySelectorAll('[data-gps-row]').forEach(btn =>
+    btn.addEventListener('click', () => requestGps(Number(btn.dataset.gpsRow))));
+  document.querySelectorAll('[data-clear-row]').forEach(btn =>
+    btn.addEventListener('click', () => {
+      const i = Number(btn.dataset.clearRow);
+      $('player-address-' + i).value = '';
+      playerPoints[i] = null;
+      setRowStatus(i, '');
+      persistAddresses();
+    }));
+}
+
+function restoreSavedPlayers() {
+  const prefs = readPrefs();
+  if (!Array.isArray(prefs.players)) return;
+  prefs.players.slice(0, 4).forEach((saved, i) => {
+    if (!saved) return;
+    if (Array.isArray(saved.gps) && saved.gps.length === 2) {
+      const [lat, lng] = saved.gps.map(Number);
+      if (Number.isFinite(lat) && Number.isFinite(lng)) {
+        playerPoints[i] = {lat, lng, label: 'Saved GPS location', source: 'gps'};
+        $('player-address-' + i).value = `My location (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
+        setRowStatus(i, 'Saved GPS location from a previous visit.', 'ok');
+      }
+    } else if (saved.address) {
+      $('player-address-' + i).value = saved.address;
+    }
+  });
+}
+
+// GPS: custom popup first; the browser permission prompt only fires after
+// the user confirms. The allow/decline choice is saved in the cookie, so a
+// previous "allow" skips the popup and a previous "decline" is never
+// re-asked on page load (the popup only appears on an explicit button tap).
+function requestGps(row) {
+  gpsTargetRow = row;
+  if (readPrefs().gps === 'allowed') { useGps(row); return; }
+  $('gps-modal').hidden = false;
+  $('gps-allow').focus();
+}
+function closeGpsModal() { $('gps-modal').hidden = true; }
+function useGps(row) {
+  if (!('geolocation' in navigator)) {
+    setRowStatus(row, 'This browser does not support GPS location. Type an address instead.', 'error');
+    return;
+  }
+  setRowStatus(row, 'Waiting for GPS…');
+  navigator.geolocation.getCurrentPosition(
+    position => {
+      const lat = position.coords.latitude, lng = position.coords.longitude;
+      playerPoints[row] = {lat, lng, label: 'My location', source: 'gps'};
+      $('player-address-' + row).value = `My location (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
+      setRowStatus(row, 'GPS location set. Tap “Sort by nearest” when ready.', 'ok');
+      persistAddresses();
+    },
+    error => {
+      const messages = {
+        1: 'Location permission was denied. Type an address instead, or allow location in your browser settings.',
+        2: 'Your location is unavailable right now. Type an address instead.',
+        3: 'GPS timed out. Try again or type an address instead.'
+      };
+      if (error.code === 1) savePrefs({gps: 'declined'});
+      setRowStatus(row, messages[error.code] || 'Could not get your location. Type an address instead.', 'error');
+    },
+    {enableHighAccuracy: true, timeout: 15000, maximumAge: 300000}
+  );
+}
+
+async function applyNearestSort() {
+  const applyBtn = $('nearest-apply');
+  const status = $('nearest-status');
+  applyBtn.disabled = true;
+  status.textContent = 'Finding locations…';
+  const resolved = [];
+  let hadError = false;
+  try {
+    for (let i = 0; i < 4; i++) {
+      const text = $('player-address-' + i).value.trim();
+      if (!text) { playerPoints[i] = null; setRowStatus(i, ''); continue; }
+      if (playerPoints[i] && playerPoints[i].source === 'gps') {
+        resolved.push({row: i, point: playerPoints[i]});
+        continue;
+      }
+      try {
+        const found = await geocodeAddress(text);
+        if (!found) {
+          hadError = true;
+          playerPoints[i] = null;
+          setRowStatus(i, `Could not find “${text}”. Check the address and try again.`, 'error');
+          continue;
+        }
+        playerPoints[i] = {...found, source: 'address'};
+        setRowStatus(i, 'Found: ' + found.label, 'ok');
+        resolved.push({row: i, point: playerPoints[i]});
+        // Nominatim fair-use: at most ~1 request per second.
+        await new Promise(r => setTimeout(r, 1100));
+      } catch (e) {
+        hadError = true;
+        playerPoints[i] = null;
+        setRowStatus(i, 'Address lookup failed (network/geocoder). Try again in a moment.', 'error');
+      }
+    }
+  } finally {
+    applyBtn.disabled = false;
+  }
+  persistAddresses();
+  if (!resolved.length) {
+    status.textContent = hadError
+      ? 'No locations could be found — fix the highlighted rows and try again.'
+      : 'Enter at least one player address (or use GPS), then sort.';
+    return;
+  }
+  sortPlayers = resolved;
+  sortActive = true;
+  const who = resolved.map(r => 'Player ' + (r.row + 1)).join(', ');
+  status.textContent = `Sorted by lowest average straight-line distance to ${who}.`;
+  $('nearest-summary').textContent = `Sorted by average distance to ${resolved.length} player${resolved.length > 1 ? 's' : ''} (straight-line miles).`;
+  render();
+  $('list').scrollTop = 0;
+}
+
+function resetNearestSort() {
+  sortActive = false;
+  sortPlayers = [];
+  $('nearest-status').textContent = 'Sort cleared — back to the default order.';
+  $('nearest-summary').textContent = '';
+  render();
+}
+
+function initNearest() {
+  buildPlayerRows();
+  restoreSavedPlayers();
+  const toggle = $('nearest-toggle');
+  toggle.addEventListener('click', () => {
+    const panel = $('nearest-panel');
+    const open = panel.hidden;
+    panel.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open) $('player-address-0').focus();
+  });
+  $('nearest-apply').addEventListener('click', applyNearestSort);
+  $('nearest-reset').addEventListener('click', resetNearestSort);
+  $('gps-allow').addEventListener('click', () => {
+    savePrefs({gps: 'allowed'});
+    closeGpsModal();
+    useGps(gpsTargetRow);
+  });
+  $('gps-decline').addEventListener('click', () => {
+    savePrefs({gps: 'declined'});
+    closeGpsModal();
+    setRowStatus(gpsTargetRow, 'No problem — type an address instead. We saved your choice and will not ask on page load.', '');
+    $('player-address-' + gpsTargetRow).focus();
+  });
+  $('gps-modal').addEventListener('click', event => {
+    if (event.target === $('gps-modal')) closeGpsModal();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !$('gps-modal').hidden) closeGpsModal();
+  });
+}
+initNearest();
+
 function matches(facility) {
   const query = $('search').value.trim().toLowerCase();
   const type = $('type').value;
@@ -234,6 +558,12 @@ function matches(facility) {
 }
 function render() {
   const shown = facilities.filter(matches);
+  if (sortActive) {
+    shown.sort((a, b) => {
+      const da = facilityDistances(a), db = facilityDistances(b);
+      return (da ? da.avg : Infinity) - (db ? db.avg : Infinity);
+    });
+  }
   layer.clearLayers();
   markers = new Map();
   selectedFacility = null;
@@ -268,8 +598,9 @@ function render() {
 
   $('count').textContent = `Showing ${shown.length} of ${facilities.length} facilities`;
   $('list').innerHTML = shown.length ? shown.map((facility, index) => `
-    <article class="item" tabindex="0" data-index="${facilities.indexOf(facility)}">
+    <article class="item${sortActive && index === 0 ? ' nearest-top' : ''}" tabindex="0" data-index="${facilities.indexOf(facility)}">
       <h3>${esc(facility.name)}</h3>
+      ${distanceBadge(facility, index === 0)}
       <div>
         <span class="badge">${esc(typeLabel(facility.indoor_outdoor))}</span>
         <span class="badge">${facility.number_of_courts == null ? 'Courts unknown' : esc(facility.number_of_courts) + ' courts'}</span>
