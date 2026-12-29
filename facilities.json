@@ -1926,7 +1926,7 @@
     "address": "8651 Meadowbrook Way SE, Snoqualmie, WA 98065",
     "indoor_outdoor": "outdoor",
     "number_of_courts": 6,
-    "lighted": "unknown",
+    "lighted": true,
     "free_or_paid": "School courts; restricted access reported (key card for local residents), public access/hours not confirmed",
     "cost_category": "free",
     "hours": "Non-school hours (unverified)",
@@ -1935,7 +1935,7 @@
     "lat": 47.52244,
     "lng": -121.81472,
     "lat_lng_approx": true,
-    "notes": "6 outdoor courts, backboard reported; lighting listings conflict (some say not lighted, one says lighted) so marked unknown. School courts, public access unverified."
+    "notes": "6 outdoor courts, backboard reported; lighted (confirmed by local resident Dec 29, 2026). School courts, public access unverified."
   },
   {
     "name": "E.J. Roberts Park",

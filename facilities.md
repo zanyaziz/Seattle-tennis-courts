@@ -39,7 +39,7 @@ Researched Dec 29, 2026. **279 facilities, ~865 courts** (where counts known). D
 - Carnation: 1
 
 - Indoor only: 9; both indoor+outdoor: 12; outdoor only: 258
-- Lighted: 65; unlighted: 64; partial: 5; unknown: 145
+- Lighted: 66; unlighted: 64; partial: 5; unknown: 144
 
 ## How booking / cost works
 - **Cost categories (`cost_category` in JSON, used by map filter; simplified Dec 29, 2026):** only three values — `free` 216, `paid` 11, `private` 52. Map dropdown: **Free or paid** (default; shows Free + Paid = 227, Private clubs hidden until selected), **Free**, **Paid**, **Private clubs**.
@@ -194,14 +194,14 @@ Researched Dec 29, 2026. **279 facilities, ~865 courts** (where counts known). D
 | E.J. Roberts Park | North Bend | outdoor | 2 | unknown | Free/public park (reservations where noted) | 500 Thrasher Ave NE, North Bend, WA 98045 |
 | Carmichael Park | Snoqualmie | outdoor | 1 | unknown | Free/public park (reservations where noted) | 34700 SE Sorenson St, Snoqualmie, WA 98065 |
 | Jeanne Hansen Community Park | Snoqualmie | outdoor | 1 | unknown | Free/public park (reservations where noted) | 34226 SE Jacobia St, Snoqualmie, WA 98065 |
-| Mount Si High School | Snoqualmie | outdoor | 6 | unknown | School courts; restricted access reported (key card for local residents), public access/hours not confirmed | 8651 Meadowbrook Way SE, Snoqualmie, WA 98065 |
+| Mount Si High School | Snoqualmie | outdoor | 6 | True | School courts; restricted access reported (key card for local residents), public access/hours not confirmed | 8651 Meadowbrook Way SE, Snoqualmie, WA 98065 |
 | Snoqualmie Community Park | Snoqualmie | outdoor | 3 | False | Free/public park (reservations where noted) | 35016 SE Ridge St, Snoqualmie, WA 98065 |
 
 ## Caveats
 - Court counts/lighted for Seattle derived by aggregating official Seattle Parks reservable-court table; Magnuson/Ingraham/Sealth are walk-up/joint-use, secondary-verified.
 - Eastside outdoor lighted/free status often not published by cities — marked `unknown`, not guessed. Most city park courts are free drop-in unless a reservation system is noted.
 - Gorin Bellevue total court count and address variant conflict across sources; BTA 1-4 full indoor verified live Dec 2026. Gorin Redmond 9 full indoor and Tukwila 5 main full courts verified live Dec 2026, correcting aggregator counts.
-- School courts (Bothell/Inglemoor/Mount Si HS) public access unverified; Mount Si lighting listings conflict, marked unknown.
+- School courts (Bothell/Inglemoor/Mount Si HS) public access unverified; Mount Si HS courts are lighted (confirmed by local resident Dec 29, 2026).
 - Snoqualmie/North Bend added Dec 29, 2026: Jeanne Hansen (1), Snoqualmie Community Park (3, same courts sometimes listed as Cascade View Elementary), Carmichael Park (1), Mount Si HS (6), E.J. Roberts Park North Bend (2 per city; OSM maps 3 incl. multi-use). Si View Park/Neighborhood Park courts are basketball/pickleball multi-use per City of North Bend 2026 Parks Element (tennis total = E.J. Roberts 2), so not listed as tennis.
 - Hours are park/club hours where court-specific hours unpublished; verify before visiting, especially holidays/seasonal light shutoffs (Seattle turns most outdoor lights off in winter except year-round sites like Lower Woodland, Jefferson, Meadowbrook, Miller, Rainier, Solstice, Cal Anderson).
 
