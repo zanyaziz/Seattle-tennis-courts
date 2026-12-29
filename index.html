@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hitmen Court Availability</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}header,main{max-width:1100px;margin:auto;padding:20px}h1{margin:0}.sub{color:#94a3b8}.card{background:#1e293b;border-radius:12px;padding:16px;margin:14px 0}button,select,input,textarea{padding:9px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#e2e8f0}button{cursor:pointer;background:#166534;border-color:#166534}.days{display:flex;gap:8px;flex-wrap:wrap}.days button{background:#334155}.days button.on{background:#166534}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #334155;text-align:left;vertical-align:top}a{color:#7dd3fc}.warn{color:#fbbf24}label{display:block;margin:8px 0}textarea{width:100%;min-height:110px;box-sizing:border-box}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}</style></head>
+<body><header><h1>🎾 Hitmen Court Availability</h1><p class="sub">Read-only board · Full indoor courts only · Last checked: <b id="checked"></b></p>
+<p class="sub">Seed data are representative open windows checked Dec 29, 2026 1:26 AM PT — exact slots change fast, confirm on the club site before going.</p></header>
+<main>
+<section class="card"><div class="days" id="days"></div><p><label>Club <select id="club"><option value="">All clubs</option></select></label></p>
+<table><thead><tr><th>Club</th><th>Courts</th><th>Open windows</th><th>Notes</th></tr></thead><tbody id="rows"></tbody></table></section>
+
+<section class="card"><h2>Club notes &amp; booking windows</h2><ul>
+<li><b>Gorin Bellevue / Redmond (CourtReserve):</b> early 5:30–7:30 AM and late 8:30–11:30 PM widely open; prime evening scarce.</li>
+<li><b>Gorin Tukwila:</b> very open weekend afternoons/evenings; prices per 30 min — weekday early $10.50, morning $18.50, peak $26.50, late $16.</li>
+<li><b>Amy Yee:</b> reservations 1–6 days ahead, no same-day. Jan 1 fully booked in seed check; Jan 4 wide open.</li>
+<li><b>Eastside TC:</b> max 2 days ahead bookable (later days visible only). 75-min courts, doubles from $14/person + tax.</li></ul></section>
+
+<section class="card"><h2>My club logins (this browser only)</h2>
+<p class="warn">⚠️ Credentials are stored only in this tab's sessionStorage, never sent to any server, and cleared when the tab closes. This page cannot crawl club sites for you: browsers block cross-site login/crawling (CORS + login walls). Use the links to open each club, sign in there, then paste/import availability below to update your local board.</p>
+<div class="grid" id="logins"></div>
+<p><button id="clear">Clear all saved logins</button></p></section>
+
+<section class="card"><h2>Import availability</h2>
+<p>Paste JSON like <code>[{"date":"2026-12-30","club":"Gorin Tukwila","courts":"1–5","windows":"6–9 AM, 8 PM–12 AM","notes":""}]</code> — saved in your browser's localStorage only.</p>
+<textarea id="import" placeholder="Paste JSON array here"></textarea>
+<p><button id="apply">Apply import</button> <button id="reset">Reset to seed data</button> <span id="msg"></span></p></section>
+</main>
+<script>
+const CLUBS=[
+{name:"Gorin Bellevue",courts:"BTA 1–4",url:"https://app.courtreserve.com/Online/Portal/Index/7306"},
+{name:"Gorin Redmond",courts:"RTC 1–6, 8–10",url:"https://app.courtreserve.com/Online/Portal/Index/7306"},
+{name:"Gorin Tukwila",courts:"Main 1–5",url:"https://tukwila.my.accusportview.com/"},
+{name:"Amy Yee",courts:"AYTC Indoor 02–05, 07–10",url:"https://anc.apm.activecommunities.com/seattle/reservation/search?facilityTypeIds=65&resourceType=0&equipmentQty=0"},
+{name:"Eastside TC",courts:"Courts 1–6",url:"https://estc.racquetdesk.net/login/index.html"}];
+const DAYS=["2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-04","2027-01-05"];
+const SEED=[];
+const W={
+"Gorin Bellevue":"5:30–7:30 AM, late 8:30–11:30 PM (midday varies)",
+"Gorin Redmond":"5:30–11:30 AM many courts, late 9:30–11:30 PM",
+"Gorin Tukwila":"6–9 AM, 11 AM–1:30 PM, evenings vary",
+"Amy Yee":"See notes — limited slots",
+"Eastside TC":"Mostly full; early 6:45 AM some days"};
+DAYS.forEach(d=>CLUBS.forEach(c=>SEED.push({date:d,club:c.name,courts:c.courts,windows:(d>="2027-01-02"&&d<="2027-01-03"&&c.name==="Gorin Tukwila")?"Afternoon–midnight, all courts wide open":W[c.name],notes:c.name==="Amy Yee"?(d==="2027-01-01"?"Fully booked":d==="2027-01-04"?"Wide open incl. evenings":"Few slots; 1–6 days ahead, no same-day"):c.name==="Eastside TC"?"Bookable max 2 days ahead":""})));
+let data=JSON.parse(localStorage.getItem("courtData")||"null")||SEED;
+let checked=localStorage.getItem("courtChecked")||"Dec 29, 2026 1:26 AM PT";
+let day=DAYS[0];
+const $=id=>document.getElementById(id);
+$("checked").textContent=checked;
+CLUBS.forEach(c=>{let o=document.createElement("option");o.textContent=c.name;$("club").appendChild(o)});
+function render(){
+ $("days").innerHTML="";DAYS.forEach(d=>{let b=document.createElement("button");b.textContent=new Date(d+"T12:00").toLocaleDateString([], {weekday:"short",month:"short",day:"numeric"});b.className=d===day?"on":"";b.onclick=()=>{day=d;render()};$("days").appendChild(b)});
+ let f=$("club").value;
+ $("rows").innerHTML=data.filter(r=>r.date===day&&(!f||r.club===f)).map(r=>`<tr><td>${r.club}</td><td>${r.courts||""}</td><td>${r.windows||""}</td><td>${r.notes||""}</td></tr>`).join("")||"<tr><td colspan=4>No entries — import some below.</td></tr>";
+}
+$("club").onchange=render;render();
+// logins: sessionStorage only
+CLUBS.forEach(c=>{
+ let div=document.createElement("div");let saved=JSON.parse(sessionStorage.getItem("login:"+c.name)||"{}");
+ div.innerHTML=`<h3>${c.name}</h3><label>Username <input autocomplete="username" value="${saved.u||""}"></label><label>Password <input type="password" autocomplete="current-password" value="${saved.p||""}"></label><button>Save in this tab</button> <a href="${c.url}" target="_blank" rel="noopener">Open club site ↗</a>`;
+ let [u,p]=div.querySelectorAll("input");
+ div.querySelector("button").onclick=()=>{sessionStorage.setItem("login:"+c.name,JSON.stringify({u:u.value,p:p.value}));alert("Saved in this tab only (sessionStorage). It is never sent anywhere by this page.")};
+ $("logins").appendChild(div);
+});
+$("clear").onclick=()=>{CLUBS.forEach(c=>sessionStorage.removeItem("login:"+c.name));location.reload()};
+$("apply").onclick=()=>{try{let v=JSON.parse($("import").value);if(!Array.isArray(v))throw 0;data=v;checked=new Date().toLocaleString();localStorage.setItem("courtData",JSON.stringify(data));localStorage.setItem("courtChecked",checked);$("checked").textContent=checked;render();$("msg").textContent="Imported ✓"}catch(e){$("msg").textContent="Invalid JSON array"}};
+$("reset").onclick=()=>{localStorage.removeItem("courtData");localStorage.removeItem("courtChecked");location.reload()};
+</script></body></html>
