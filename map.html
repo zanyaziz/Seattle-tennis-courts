@@ -30,6 +30,10 @@
   .meta{color:#a8b6c8;font-size:13px;line-height:1.45}
   .badge{display:inline-block;border:1px solid #475569;border-radius:999px;padding:1px 7px;margin:2px 3px 2px 0;font-size:12px;color:#dbeafe}
   .leaflet-popup-content{font:14px/1.45 system-ui,sans-serif;min-width:230px}
+  .leaflet-tooltip.facility-tip{pointer-events:none!important;font:13px/1.4 system-ui,sans-serif;max-width:260px;white-space:normal;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+  .leaflet-tooltip.facility-tip b{display:block;font-size:14px}
+  .leaflet-interactive{cursor:pointer}
+  .leaflet-marker-pane,.leaflet-overlay-pane{z-index:650}
   .leaflet-popup-content h3{margin:0 0 6px;font-size:16px}
   .leaflet-popup-content p{margin:5px 0}
   .error{background:#7f1d1d;border-radius:10px;padding:12px}
@@ -82,7 +86,7 @@
     <span><span class="dot" style="background:#38bdf8"></span>Indoor</span>
     <span><span class="dot" style="background:#84cc16"></span>Outdoor</span>
     <span><span class="dot" style="background:#f59e0b"></span>Indoor + outdoor</span>
-    <span id="count"></span>
+    <span id="count"></span><span>Hover a dot for name &amp; address · click a dot to open that facility ↗</span>
   </div>
 
   <div class="layout">
@@ -139,6 +143,12 @@ function directionsUrl(facility) {
   const destination = facility.address || `${facility.lat},${facility.lng}`;
   return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(destination);
 }
+function deepLinkUrl(facility) {
+  const match = String(facility.booking_system_or_website || '').match(/https?:\/\/[^\s;]+/);
+  if (match) return match[0].replace(/[),.]$/, '');
+  const query = [facility.name, facility.address || facility.city].filter(Boolean).join(' ');
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
+}
 function detailHtml(facility) {
   const courts = facility.number_of_courts == null ? 'Court count unknown' : `${facility.number_of_courts} courts`;
   return `<h3>${esc(facility.name)}</h3>
@@ -177,13 +187,21 @@ function render() {
   shown.forEach(facility => {
     if (!Number.isFinite(facility.lat) || !Number.isFinite(facility.lng)) return;
     const marker = L.circleMarker([facility.lat, facility.lng], {
-      radius: 8,
+      radius: 9,
       color: '#ffffff',
       weight: 2,
       fillColor: colors[facility.indoor_outdoor] || '#e2e8f0',
-      fillOpacity: 0.92
-    }).bindPopup(detailHtml(facility), {maxWidth: 360});
-    marker.on('mouseover', () => marker.openPopup());
+      fillOpacity: 0.95,
+      interactive: true,
+      bubblingMouseEvents: false
+    });
+    marker.bindTooltip(
+      `<b>${esc(facility.name)}</b>${esc(facility.address || facility.city || '')}<br><i>Click to open facility ↗</i>`,
+      {direction: 'top', offset: [0, -10], opacity: 0.97, className: 'facility-tip', sticky: false}
+    );
+    marker.on('mouseover', () => { marker.bringToFront(); marker.openTooltip(); });
+    marker.on('mouseout', () => marker.closeTooltip());
+    marker.on('click', () => window.open(deepLinkUrl(facility), '_blank', 'noopener'));
     marker.addTo(layer);
     markers.set(facility, marker);
     bounds.push([facility.lat, facility.lng]);
@@ -209,7 +227,7 @@ function render() {
       const marker = markers.get(facility);
       if (!marker) return;
       map.flyTo([facility.lat, facility.lng], Math.max(map.getZoom(), 13));
-      setTimeout(() => marker.openPopup(), 450);
+      setTimeout(() => marker.openTooltip(), 450);
       if (window.innerWidth <= 850) $('map').scrollIntoView({behavior:'smooth'});
     };
     item.addEventListener('click', open);
