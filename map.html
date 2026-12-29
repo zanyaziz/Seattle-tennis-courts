@@ -79,7 +79,8 @@
         <option value="free">Free</option>
         <option value="paid">Paid</option>
         <option value="mixed">Free + paid options</option>
-        <option value="private">Private / membership</option>
+        <option value="private">Private / membership / residents</option>
+        <option value="restricted">Restricted / access unknown</option>
       </select>
     </label>
     <label>City<select id="city"><option value="">All cities</option></select></label>
@@ -125,14 +126,20 @@ function typeLabel(value) {
   return value === 'both' ? 'Indoor + outdoor' : value === 'indoor' ? 'Indoor' : 'Outdoor';
 }
 function costClass(facility) {
-  const text = String(facility.free_or_paid || '').toLowerCase();
-  if (text.includes('private') || text.includes('membership')) return 'private';
+  if (['free','paid','mixed','private','restricted'].includes(facility.cost_category)) return facility.cost_category;
+  const text = String(facility.free_or_paid || '').toLowerCase().trim();
+  // Truly paid = public can pay to book (no membership required).
+  if (text.startsWith('paid public') || text.startsWith('paid pass')) return 'paid';
+  if (/private|members only|membership required|residents only|hoa residents|gated|lot a owners|deeded membership|paid - membership|klahanie hoa/.test(text)) return 'private';
+  if (text.includes('paid reservations')) return 'mixed';
+  // Schools / restricted / unverified access are never "paid" by default.
+  if (/unknown|unverified|unconfirmed|restricted|often locked|students\/staff|varsity|uw affiliates|hoa park/.test(text)) return 'restricted';
   const hasFree = text.includes('free');
-  const hasPaid = text.includes('paid') || text.includes('$') || text.includes('fee');
+  const hasPaid = text.includes('paid') || text.includes('$') || text.includes('fee') || text.includes('rental');
   if (hasFree && hasPaid) return 'mixed';
   if (hasFree) return 'free';
   if (hasPaid) return 'paid';
-  return 'paid';
+  return 'restricted';
 }
 function facilityUrls(facility) {
   const text = String(facility.booking_system_or_website || '');

@@ -42,6 +42,7 @@ Researched Dec 29, 2026. **279 facilities, ~865 courts** (where counts known). D
 - Lighted: 65; unlighted: 64; partial: 5; unknown: 145
 
 ## How booking / cost works
+- **Cost categories (`cost_category` in JSON, used by map filter):** free 101; free + paid options (mixed) 70; paid public booking 7 (Gorin Bellevue/Redmond/Tukwila, Eastside TC, Robinswood, Woodinville Sports Club pass, BETC guest play); private/membership/residents-only 50; restricted/unknown access (incl. most school courts with unverified public access) 51. School/restricted courts are not counted as paid.
 - **Seattle Parks outdoor (most Seattle entries):** free walk-on when not reserved; optional reservation $16/hr via ActiveNet/Amy Yee (206) 684-4764, at least 24h ahead, no same-day outdoor reservations. Official court-by-court table (surface, lights, backboard): https://atomicdesign.seattle.gov/parks/reserve/tennis-courts
 - **Amy Yee indoor:** paid public, 10 indoor, reserve 1-6 days ahead.
 - **Gorin Bellevue/Redmond:** paid public, CourtReserve. **Gorin Tukwila:** paid public, AccuSportView. **Eastside TC:** paid public, RacquetDesk, max 2 days ahead. **Robinswood:** paid public city, phone-only 425-452-7690, 6 days ahead.
