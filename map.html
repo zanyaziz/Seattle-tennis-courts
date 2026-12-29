@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seattle &amp; Eastside Tennis Facilities Map</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  *{box-sizing:border-box}
+  body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
+  header,main{max-width:1280px;margin:auto;padding:18px 20px}
+  h1{margin:0 0 6px;font-size:clamp(24px,4vw,38px)}
+  .sub{color:#94a3b8;margin:4px 0}
+  a{color:#7dd3fc}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+  .stat{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:10px 14px}
+  .stat b{display:block;font-size:22px}
+  .filters{display:flex;gap:10px;flex-wrap:wrap;align-items:end;background:#1e293b;border:1px solid #334155;border-radius:12px;padding:14px;margin:12px 0}
+  label{font-size:13px;color:#cbd5e1;display:flex;flex-direction:column;gap:5px}
+  select,input{padding:9px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#e2e8f0;min-width:150px}
+  input[type=search]{min-width:230px}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;color:#cbd5e1;font-size:14px;margin:8px 2px}
+  .dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #fff;margin-right:6px;vertical-align:-1px}
+  .layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:14px;align-items:start}
+  #map{height:72vh;min-height:480px;border-radius:14px;border:1px solid #334155;z-index:0}
+  #list{max-height:72vh;overflow:auto;background:#1e293b;border:1px solid #334155;border-radius:14px;padding:8px}
+  .item{padding:11px;border-bottom:1px solid #334155;cursor:pointer;border-radius:8px}
+  .item:hover,.item:focus{background:#263449;outline:none}
+  .item h3{margin:0 0 4px;font-size:16px}
+  .meta{color:#a8b6c8;font-size:13px;line-height:1.45}
+  .badge{display:inline-block;border:1px solid #475569;border-radius:999px;padding:1px 7px;margin:2px 3px 2px 0;font-size:12px;color:#dbeafe}
+  .leaflet-popup-content{font:14px/1.45 system-ui,sans-serif;min-width:230px}
+  .leaflet-popup-content h3{margin:0 0 6px;font-size:16px}
+  .leaflet-popup-content p{margin:5px 0}
+  .error{background:#7f1d1d;border-radius:10px;padding:12px}
+  footer{color:#94a3b8;font-size:13px;padding:4px 0 24px}
+  @media(max-width:850px){.layout{grid-template-columns:1fr}#map{height:58vh;min-height:400px}#list{max-height:none}select,input,input[type=search]{min-width:0;width:100%}.filters label{flex:1 1 150px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎾 Seattle &amp; Eastside Tennis Facilities</h1>
+  <p class="sub">Indoor and outdoor public tennis facilities — court counts, lighting, cost, hours, booking and directions.</p>
+  <p class="sub"><a href="index.html">← Hitmen Court Availability</a> · <a href="facilities.json">facilities.json</a> · <a href="facilities.md">facilities.md</a></p>
+  <div class="stats" id="stats" aria-live="polite"></div>
+</header>
+<main>
+  <section class="filters" aria-label="Facility filters">
+    <label>Search<input id="search" type="search" placeholder="Name, city, address…"></label>
+    <label>Indoor / outdoor
+      <select id="type">
+        <option value="">All facilities</option>
+        <option value="has-indoor">Has indoor courts</option>
+        <option value="has-outdoor">Has outdoor courts</option>
+        <option value="indoor">Indoor only</option>
+        <option value="outdoor">Outdoor only</option>
+        <option value="both">Indoor + outdoor</option>
+      </select>
+    </label>
+    <label>Lighting
+      <select id="lighted">
+        <option value="">Any lighting</option>
+        <option value="true">Lighted</option>
+        <option value="false">Unlighted</option>
+        <option value="partial">Partially lighted</option>
+        <option value="unknown">Lighting unknown</option>
+      </select>
+    </label>
+    <label>Cost
+      <select id="cost">
+        <option value="">Free or paid</option>
+        <option value="free">Free</option>
+        <option value="paid">Paid</option>
+        <option value="mixed">Free + paid options</option>
+        <option value="private">Private / membership</option>
+      </select>
+    </label>
+    <label>City<select id="city"><option value="">All cities</option></select></label>
+  </section>
+
+  <div class="legend">
+    <span><span class="dot" style="background:#38bdf8"></span>Indoor</span>
+    <span><span class="dot" style="background:#84cc16"></span>Outdoor</span>
+    <span><span class="dot" style="background:#f59e0b"></span>Indoor + outdoor</span>
+    <span id="count"></span>
+  </div>
+
+  <div class="layout">
+    <div id="map" aria-label="Map of tennis facilities"></div>
+    <section id="list" aria-label="Facility list"></section>
+  </div>
+  <footer>
+    <p>Facility details were compiled from city, parks and club sources. Pins are approximate where marked in the data; lighting or court counts shown as unknown were not reliably published. Confirm hours, access and reservations with the facility before going. Map © OpenStreetMap contributors.</p>
+  </footer>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const map = L.map('map').setView([47.62, -122.25], 10);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+}).addTo(map);
+
+let facilities = [];
+let markers = new Map();
+let layer = L.layerGroup().addTo(map);
+
+function lightedLabel(value) {
+  if (value === true) return 'Lighted';
+  if (value === false) return 'Unlighted';
+  if (value === 'partial') return 'Partially lighted';
+  return 'Lighting unknown';
+}
+function typeLabel(value) {
+  return value === 'both' ? 'Indoor + outdoor' : value === 'indoor' ? 'Indoor' : 'Outdoor';
+}
+function costClass(facility) {
+  const text = String(facility.free_or_paid || '').toLowerCase();
+  if (text.includes('private') || text.includes('membership')) return 'private';
+  const hasFree = text.includes('free');
+  const hasPaid = text.includes('paid') || text.includes('$') || text.includes('fee');
+  if (hasFree && hasPaid) return 'mixed';
+  if (hasFree) return 'free';
+  if (hasPaid) return 'paid';
+  return 'paid';
+}
+function bookingLink(facility) {
+  const text = String(facility.booking_system_or_website || '');
+  const match = text.match(/https?:\/\/[^\s;]+/);
+  if (!match) return esc(text || 'Not listed');
+  const url = match[0].replace(/[),.]$/, '');
+  const before = text.slice(0, match.index).replace(/[;\s]+$/, '');
+  return `${before ? esc(before) + '<br>' : ''}<a href="${esc(url)}" target="_blank" rel="noopener">Booking / facility website ↗</a>`;
+}
+function directionsUrl(facility) {
+  const destination = facility.address || `${facility.lat},${facility.lng}`;
+  return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(destination);
+}
+function detailHtml(facility) {
+  const courts = facility.number_of_courts == null ? 'Court count unknown' : `${facility.number_of_courts} courts`;
+  return `<h3>${esc(facility.name)}</h3>
+    <p>${esc(facility.address || facility.city || '')}</p>
+    <p><b>${esc(typeLabel(facility.indoor_outdoor))}</b> · ${esc(courts)} · ${esc(lightedLabel(facility.lighted))}</p>
+    <p><b>Cost:</b> ${esc(facility.free_or_paid || 'Not listed')}</p>
+    <p><b>Hours:</b> ${esc(facility.hours || 'Not listed')}</p>
+    ${facility.surface ? `<p><b>Surface:</b> ${esc(facility.surface)}</p>` : ''}
+    <p><b>Booking:</b><br>${bookingLink(facility)}</p>
+    ${facility.notes ? `<p>${esc(facility.notes)}</p>` : ''}
+    ${facility.lat_lng_approx ? '<p><i>Map pin is approximate.</i></p>' : ''}
+    <p><a href="${directionsUrl(facility)}" target="_blank" rel="noopener">Google Maps directions ↗</a></p>`;
+}
+function matches(facility) {
+  const query = $('search').value.trim().toLowerCase();
+  const type = $('type').value;
+  const lighted = $('lighted').value;
+  const cost = $('cost').value;
+  const city = $('city').value;
+  if (query && !`${facility.name} ${facility.city} ${facility.address} ${facility.notes || ''}`.toLowerCase().includes(query)) return false;
+  if (type === 'has-indoor' && !['indoor','both'].includes(facility.indoor_outdoor)) return false;
+  if (type === 'has-outdoor' && !['outdoor','both'].includes(facility.indoor_outdoor)) return false;
+  if (['indoor','outdoor','both'].includes(type) && facility.indoor_outdoor !== type) return false;
+  if (lighted && String(facility.lighted) !== lighted) return false;
+  if (cost && costClass(facility) !== cost) return false;
+  if (city && facility.city !== city) return false;
+  return true;
+}
+function render() {
+  const shown = facilities.filter(matches);
+  layer.clearLayers();
+  markers = new Map();
+  const colors = {indoor:'#38bdf8', outdoor:'#84cc16', both:'#f59e0b'};
+  const bounds = [];
+
+  shown.forEach(facility => {
+    if (!Number.isFinite(facility.lat) || !Number.isFinite(facility.lng)) return;
+    const marker = L.circleMarker([facility.lat, facility.lng], {
+      radius: 8,
+      color: '#ffffff',
+      weight: 2,
+      fillColor: colors[facility.indoor_outdoor] || '#e2e8f0',
+      fillOpacity: 0.92
+    }).bindPopup(detailHtml(facility), {maxWidth: 360});
+    marker.on('mouseover', () => marker.openPopup());
+    marker.addTo(layer);
+    markers.set(facility, marker);
+    bounds.push([facility.lat, facility.lng]);
+  });
+
+  $('count').textContent = `Showing ${shown.length} of ${facilities.length} facilities`;
+  $('list').innerHTML = shown.length ? shown.map((facility, index) => `
+    <article class="item" tabindex="0" data-index="${facilities.indexOf(facility)}">
+      <h3>${esc(facility.name)}</h3>
+      <div>
+        <span class="badge">${esc(typeLabel(facility.indoor_outdoor))}</span>
+        <span class="badge">${facility.number_of_courts == null ? 'Courts unknown' : esc(facility.number_of_courts) + ' courts'}</span>
+        <span class="badge">${esc(lightedLabel(facility.lighted))}</span>
+        <span class="badge">${esc(facility.city)}</span>
+      </div>
+      <div class="meta">${esc(facility.address || '')}<br>${esc(facility.free_or_paid || '')}<br>${esc(facility.hours || '')}</div>
+    </article>`).join('')
+    : '<p style="padding:12px">No facilities match those filters.</p>';
+
+  document.querySelectorAll('.item').forEach(item => {
+    const open = () => {
+      const facility = facilities[Number(item.dataset.index)];
+      const marker = markers.get(facility);
+      if (!marker) return;
+      map.flyTo([facility.lat, facility.lng], Math.max(map.getZoom(), 13));
+      setTimeout(() => marker.openPopup(), 450);
+      if (window.innerWidth <= 850) $('map').scrollIntoView({behavior:'smooth'});
+    };
+    item.addEventListener('click', open);
+    item.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); } });
+  });
+
+  if (bounds.length && (shown.length < facilities.length)) map.fitBounds(bounds, {padding:[28,28], maxZoom:13});
+}
+function renderStats() {
+  const courts = facilities.reduce((sum, f) => sum + (Number(f.number_of_courts) || 0), 0);
+  const indoor = facilities.filter(f => ['indoor','both'].includes(f.indoor_outdoor)).length;
+  const lighted = facilities.filter(f => f.lighted === true).length;
+  const unlighted = facilities.filter(f => f.lighted === false).length;
+  $('stats').innerHTML = [
+    [facilities.length, 'facilities'],
+    [`~${courts}`, 'courts counted'],
+    [indoor, 'with indoor courts'],
+    [lighted, 'lighted'],
+    [unlighted, 'unlighted']
+  ].map(([value,label]) => `<div class="stat"><b>${value}</b>${label}</div>`).join('');
+}
+
+['search','type','lighted','cost','city'].forEach(id => $(id).addEventListener('input', render));
+
+fetch('facilities.json')
+  .then(response => {
+    if (!response.ok) throw new Error(`facilities.json returned ${response.status}`);
+    return response.json();
+  })
+  .then(data => {
+    facilities = Array.isArray(data) ? data : [];
+    [...new Set(facilities.map(f => f.city).filter(Boolean))].sort().forEach(city => {
+      const option = document.createElement('option');
+      option.value = city;
+      option.textContent = city;
+      $('city').appendChild(option);
+    });
+    renderStats();
+    render();
+  })
+  .catch(error => {
+    $('list').innerHTML = `<div class="error">Could not load facilities.json. ${esc(error.message)}<br>Open this page through GitHub Pages or a local web server rather than directly as a file.</div>`;
+    $('count').textContent = 'Data failed to load';
+  });
+</script>
+</body>
+</html>

@@ -12,6 +12,14 @@ Booking windows: Amy Yee 1–6 days ahead, no same-day. Eastside TC max
 2 days ahead. Tukwila prices per 30 min: weekday early $10.50, morning
 $18.50, peak $26.50, late $16. ETC 75-min doubles from $14/person + tax.
 
+## Tennis facilities map
+
+Open `map.html` for an interactive Leaflet/OpenStreetMap map of 110
+Seattle and Eastside indoor/outdoor tennis facilities from
+`facilities.json`, with filters for indoor/outdoor, lighting, free/paid,
+city and search. Clicking a dot or list item shows courts, hours, cost,
+booking details and Google Maps directions.
+
 ## My club logins
 Each user may enter their own club username/password. They are stored
 **only in that browser tab's `sessionStorage`** — never sent to any
