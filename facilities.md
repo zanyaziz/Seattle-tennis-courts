@@ -1,35 +1,45 @@
 # Seattle + Eastside Tennis Facilities Database
 
-Researched Dec 29, 2026. **143 facilities, ~499 courts** (where counts known). Data: `facilities.json` (same folder). Lat/lng approximate (`lat_lng_approx: true`) — good for map dots, not navigation.
+Researched Dec 29, 2026. **279 facilities, ~865 courts** (where counts known). Data: `facilities.json` (same folder). Lat/lng approximate (`lat_lng_approx: true`) — good for map dots, not navigation.
 
 ## Counts
 
-- Seattle: 60
-- Bellevue: 10
-- Kirkland: 9
+- Seattle: 70
+- Bellevue: 39
+- Renton: 16
+- Sammamish: 15
+- Redmond: 13
+- Kirkland: 12
+- Issaquah: 9
+- Shoreline: 9
+- Mercer Island: 8
+- Edmonds: 7
 - Bothell: 7
-- Redmond: 5
-- Woodinville: 5
+- Everett: 7
+- Woodinville: 6
+- Kent: 6
+- Federal Way: 6
+- Tukwila: 5
 - Mill Creek: 5
-- Mercer Island: 4
-- Sammamish: 4
-- Shoreline: 4
 - Snoqualmie: 4
 - Lynnwood: 4
-- Tukwila: 3
 - Mountlake Terrace: 3
-- Issaquah: 3
-- Renton: 3
+- Lake Forest Park: 3
 - Kenmore: 3
+- Burien: 3
+- SeaTac: 3
+- North Bend: 2
 - Brier: 2
-- Edmonds: 1
-- Kent: 1
+- White Center: 2
+- Normandy Park: 2
+- Des Moines: 2
+- Duvall: 2
+- Snohomish: 2
 - Newcastle: 1
-- Lake Forest Park: 1
-- North Bend: 1
+- Carnation: 1
 
-- Indoor only: 9; both indoor+outdoor: 11; outdoor only: 123
-- Lighted: 48; unlighted: 47; partial: 2; unknown: 46
+- Indoor only: 9; both indoor+outdoor: 12; outdoor only: 258
+- Lighted: 65; unlighted: 64; partial: 5; unknown: 145
 
 ## How booking / cost works
 - **Seattle Parks outdoor (most Seattle entries):** free walk-on when not reserved; optional reservation $16/hr via ActiveNet/Amy Yee (206) 684-4764, at least 24h ahead, no same-day outdoor reservations. Official court-by-court table (surface, lights, backboard): https://atomicdesign.seattle.gov/parks/reserve/tennis-courts
@@ -227,3 +237,8 @@ Added Bothell/Kenmore/Brier/Mill Creek/Lynnwood/Mountlake Terrace/north Kirkland
 | Woodinville High School | Woodinville | outdoor | 6 | True | Free walk-on evenings/weekends when not reserved; paid NSD rental for reserved use | 19819 136th Ave NE, Woodinville, WA 98072 |
 | Leota Middle School | Woodinville | outdoor | 3 | False | Free walk-on evenings/weekends when not reserved; paid NSD rental for reserved use | 19301 168th Ave NE, Woodinville, WA 98072 |
 | Timbercrest Middle School | Woodinville | outdoor | 4 | False | Free walk-on evenings/weekends when not reserved; paid NSD rental for reserved use | 19115 215th Way NE, Woodinville, WA 98077 |
+
+
+## Dec 29, 2026 city-by-city sweep
+
+Added 136 facilities (total 279). Searched every city/area on map individually; see facilities.json notes for access/count caveats. Excluded pickleball-only, duplicates, apartment/condo resident courts, and out-of-commission courts.
