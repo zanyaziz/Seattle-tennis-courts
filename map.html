@@ -54,6 +54,8 @@
   .nearest-panel p{margin:0 0 12px;color:#cbd5e1;font-size:14px;line-height:1.5}
   .player-rows{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .player-row{display:flex;flex-direction:column;gap:5px}
+  .player-row[hidden]{display:none}
+  #add-player[hidden]{display:none}
   .player-controls{display:flex;gap:6px}
   .player-controls input{flex:1;min-width:0}
   .player-controls button{padding:9px 10px;font-size:13px;white-space:nowrap}
@@ -120,9 +122,10 @@
     <span id="nearest-summary" class="sub" aria-live="polite"></span>
   </div>
   <section id="nearest-panel" class="nearest-panel" aria-label="Find nearest courts" hidden>
-    <p>Enter 1 to 4 player addresses (for example, where each player is coming from), then sort every court by the <strong>lowest average straight-line distance</strong> to those players. Distances are as-the-crow-flies miles, not driving time. You can also fill in your own location with your browser's GPS.</p>
+    <p>Enter player addresses (for example, where each player is coming from; use “Add player” for up to 4), then sort every court by the <strong>lowest average straight-line distance</strong> to those players. Distances are as-the-crow-flies miles, not driving time. You can also fill in your own location with your browser's GPS.</p>
     <div class="player-rows" id="player-rows"></div>
     <div class="nearest-actions">
+      <button id="add-player" type="button">Add player</button>
       <button id="nearest-apply" class="primary" type="button">Sort by nearest</button>
       <button id="nearest-reset" type="button">Clear / reset sort</button>
       <span id="nearest-status" aria-live="polite"></span>
@@ -278,6 +281,7 @@ let playerPoints = [null, null, null, null]; // {lat, lng, label, source} per pl
 let sortActive = false;
 let sortPlayers = []; // snapshot of points used for the current sort
 let gpsTargetRow = 0;
+let visiblePlayers = 2; // show Player 1-2 by default; "Add player" reveals 3, then 4
 
 function readPrefs() {
   const match = document.cookie.split('; ').find(row => row.startsWith(PREF_COOKIE + '='));
@@ -293,6 +297,7 @@ function savePrefs(patch) {
 }
 function savedAddresses() {
   return [0, 1, 2, 3].map(i => {
+    if (i >= visiblePlayers) return null; // hidden rows are excluded
     const input = $('player-address-' + i);
     const point = playerPoints[i];
     // GPS rows save their coordinates (only set after the user allowed GPS);
@@ -355,13 +360,14 @@ async function geocodeAddress(query) {
 
 function buildPlayerRows() {
   $('player-rows').innerHTML = [0, 1, 2, 3].map(i => `
-    <div class="player-row">
+    <div class="player-row" id="player-row-${i}"${i >= 2 ? ' hidden' : ''}>
       <label for="player-address-${i}">Player ${i + 1} address${i === 0 ? ' (you)' : ''}</label>
       <div class="player-controls">
         <input id="player-address-${i}" type="text" autocomplete="street-address"
                placeholder="${i === 0 ? 'Your address, or use GPS →' : 'Address or city, e.g. Bellevue'}">
         <button type="button" data-gps-row="${i}">Use my location</button>
         <button type="button" data-clear-row="${i}" aria-label="Clear player ${i + 1}">Clear</button>
+        ${i >= 2 ? `<button type="button" data-remove-row="${i}" aria-label="Remove player ${i + 1}" title="Remove player ${i + 1}">×</button>` : ''}
       </div>
       <div class="row-status" id="player-status-${i}" aria-live="polite"></div>
     </div>`).join('');
@@ -387,11 +393,46 @@ function buildPlayerRows() {
       setRowStatus(i, '');
       persistAddresses();
     }));
+  document.querySelectorAll('[data-remove-row]').forEach(btn =>
+    btn.addEventListener('click', () => removePlayerRow(Number(btn.dataset.removeRow))));
+}
+
+function updatePlayerVisibility() {
+  [0, 1, 2, 3].forEach(i => { $('player-row-' + i).hidden = i >= visiblePlayers; });
+  $('add-player').hidden = visiblePlayers >= 4;
+}
+function addPlayerRow() {
+  if (visiblePlayers >= 4) return;
+  visiblePlayers += 1;
+  updatePlayerVisibility();
+  $('player-address-' + (visiblePlayers - 1)).focus();
+}
+function removePlayerRow(i) {
+  if (i < 2 || i >= visiblePlayers) return;
+  // Shift later rows up so no entered address is lost, then hide the last row.
+  for (let j = i; j < visiblePlayers - 1; j++) {
+    $('player-address-' + j).value = $('player-address-' + (j + 1)).value;
+    playerPoints[j] = playerPoints[j + 1];
+    const from = $('player-status-' + (j + 1)), to = $('player-status-' + j);
+    to.textContent = from.textContent; to.className = from.className;
+  }
+  const last = visiblePlayers - 1;
+  $('player-address-' + last).value = '';
+  playerPoints[last] = null;
+  setRowStatus(last, '');
+  visiblePlayers -= 1;
+  updatePlayerVisibility();
+  persistAddresses();
+  if (sortActive) $('nearest-status').textContent = 'Player removed — tap “Sort by nearest” to update the order.';
+  $('add-player').focus();
 }
 
 function restoreSavedPlayers() {
   const prefs = readPrefs();
   if (!Array.isArray(prefs.players)) return;
+  // If saved addresses live in rows 3/4, show those rows so nothing is hidden.
+  const lastSaved = prefs.players.slice(0, 4).reduce((last, saved, i) => saved ? i : last, -1);
+  visiblePlayers = Math.max(2, lastSaved + 1);
   prefs.players.slice(0, 4).forEach((saved, i) => {
     if (!saved) return;
     if (Array.isArray(saved.gps) && saved.gps.length === 2) {
@@ -453,7 +494,7 @@ async function applyNearestSort() {
   const resolved = [];
   let hadError = false;
   try {
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < visiblePlayers; i++) {
       const text = $('player-address-' + i).value.trim();
       if (!text) { playerPoints[i] = null; setRowStatus(i, ''); continue; }
       if (playerPoints[i] && playerPoints[i].source === 'gps') {
@@ -509,6 +550,8 @@ function resetNearestSort() {
 function initNearest() {
   buildPlayerRows();
   restoreSavedPlayers();
+  updatePlayerVisibility();
+  $('add-player').addEventListener('click', addPlayerRow);
   const toggle = $('nearest-toggle');
   toggle.addEventListener('click', () => {
     const panel = $('nearest-panel');
