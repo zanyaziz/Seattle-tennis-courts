@@ -1,6 +1,6 @@
 # Seattle + Eastside Tennis Facilities Database
 
-Researched Dec 29, 2026. **279 facilities, ~865 courts** (where counts known). Data: `facilities.json` (same folder). Lat/lng approximate (`lat_lng_approx: true`) — good for map dots, not navigation.
+Researched Dec 29, 2026. **279 facilities, ~869 courts** (where counts known). Data: `facilities.json` (same folder). Lat/lng approximate (`lat_lng_approx: true`) — good for map dots, not navigation.
 
 ## Counts
 
@@ -38,7 +38,7 @@ Researched Dec 29, 2026. **279 facilities, ~865 courts** (where counts known). D
 - Newcastle: 1
 - Carnation: 1
 
-- Indoor only: 9; both indoor+outdoor: 12; outdoor only: 258
+- Indoor only: 10; both indoor+outdoor: 11; outdoor only: 258
 - Lighted: 66; unlighted: 64; partial: 5; unknown: 144
 
 ## How booking / cost works
@@ -58,7 +58,7 @@ Researched Dec 29, 2026. **279 facilities, ~865 courts** (where counts known). D
 |---|---|---|---|---|
 
 | Amy Yee Tennis Center | Seattle | 16 | Paid indoor; free outdoor walk-on, $16/hr outdoor reservation | ActiveNet via Amy Yee (206) 684-4764; https://www.seattle.gov/parks/rentals-and-permits/tennis-courts |
-| Gorin Tennis Bellevue (Bellevue Tennis Academy) | Bellevue | unknown | Paid public, no membership; CourtReserve rentals 30-min increments | CourtReserve https://app.courtreserve.com/Online/Reservations/Bookings/7306?sId=17100 ; https://www.gorintennis.com/our-washington-locations/bellevue |
+| Gorin Tennis Bellevue (Bellevue Tennis Academy) | Bellevue | 4 | Paid public, no membership; CourtReserve rentals 30-min increments | CourtReserve https://app.courtreserve.com/Online/Reservations/Bookings/7306?sId=17100 ; https://www.gorintennis.com/our-washington-locations/bellevue |
 | Gorin Tennis Redmond (RTC) | Redmond | 9 | Paid public, no membership; CourtReserve | CourtReserve https://app.courtreserve.com/Online/Reservations/Bookings/7306?sId=17101 ; https://www.gorintennis.com/our-washington-locations |
 | Gorin Sports Tukwila | Tukwila | 5 | Paid public, no membership; AccuSportView, account balance/top-up | https://tukwila.my.accusportview.com/ ; https://www.gorintennis.com/ |
 | Eastside Tennis Center (TOPs Kirkland) | Kirkland | 6 | Paid public; 75-min reservations, doubles from $14/person, singles from $22/person +10.3% tax | RacquetDesk https://estc.racquetdesk.net/login/index.html ; https://www.topskirkland.org/eastsidetenniscenter |
@@ -85,7 +85,7 @@ Researched Dec 29, 2026. **279 facilities, ~865 courts** (where counts known). D
 | Cherry Crest Park | Bellevue | outdoor | 3 | unknown | Free/public park (reservations where noted) | 12404 NE 32nd St, Bellevue, WA |
 | Crossroads Community Park | Bellevue | outdoor | 3 | unknown | Free/public park (reservations where noted) | 16000 NE 10th St, Bellevue, WA |
 | Edgebrook Club | Bellevue | indoor | 4 | True | Private member-owned, waitlist | 13454 SE Newport Way, Bellevue, WA 98006 |
-| Gorin Tennis Bellevue (Bellevue Tennis Academy) | Bellevue | both | unknown | True | Paid public, no membership; CourtReserve rentals 30-min increments | 13203 NE 16th St, Bellevue, WA 98005 |
+| Gorin Tennis Bellevue (Bellevue Tennis Academy) | Bellevue | indoor | 4 | True | Paid public, no membership; CourtReserve rentals 30-min increments | 13203 NE 16th St, Bellevue, WA 98005 |
 | Hidden Valley Sports Park | Bellevue | outdoor | 1 | True | Free/public park (reservations where noted) | 1901 112th Ave NE, Bellevue, WA |
 | Highland Community Park | Bellevue | outdoor | 2 | unknown | Free/public park (reservations where noted) | 14224 NE Bel-Red Road, Bellevue, WA |
 | Lakemont Community Park | Bellevue | outdoor | 2 | unknown | Free/public park (reservations where noted) | 5170 Village Park Drive SE, Bellevue, WA |
@@ -200,7 +200,7 @@ Researched Dec 29, 2026. **279 facilities, ~865 courts** (where counts known). D
 ## Caveats
 - Court counts/lighted for Seattle derived by aggregating official Seattle Parks reservable-court table; Magnuson/Ingraham/Sealth are walk-up/joint-use, secondary-verified.
 - Eastside outdoor lighted/free status often not published by cities — marked `unknown`, not guessed. Most city park courts are free drop-in unless a reservation system is noted.
-- Gorin Bellevue total court count and address variant conflict across sources; BTA 1-4 full indoor verified live Dec 2026. Gorin Redmond 9 full indoor and Tukwila 5 main full courts verified live Dec 2026, correcting aggregator counts.
+- Gorin Bellevue is indoor only (no outdoor courts; confirmed by local player Dec 29, 2026 — Gorin website copy mentioning outdoor courts there is incorrect): 4 full-size indoor courts BTA 1-4 verified live Dec 2026, plus smaller hitting courts excluded. Gorin Redmond has indoor + outdoor courts (9 full courts RTC 1-6,8,9,10; indoor/outdoor split not verified) and Tukwila 5 main full indoor courts, verified live Dec 2026, correcting aggregator counts.
 - School courts (Bothell/Inglemoor/Mount Si HS) public access unverified; Mount Si HS courts are lighted (confirmed by local resident Dec 29, 2026).
 - Snoqualmie/North Bend added Dec 29, 2026: Jeanne Hansen (1), Snoqualmie Community Park (3, same courts sometimes listed as Cascade View Elementary), Carmichael Park (1), Mount Si HS (6), E.J. Roberts Park North Bend (2 per city; OSM maps 3 incl. multi-use). Si View Park/Neighborhood Park courts are basketball/pickleball multi-use per City of North Bend 2026 Parks Element (tennis total = E.J. Roberts 2), so not listed as tennis.
 - Hours are park/club hours where court-specific hours unpublished; verify before visiting, especially holidays/seasonal light shutoffs (Seattle turns most outdoor lights off in winter except year-round sites like Lower Woodland, Jefferson, Meadowbrook, Miller, Rainier, Solstice, Cal Anderson).

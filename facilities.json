@@ -972,8 +972,8 @@
     "name": "Gorin Tennis Bellevue (Bellevue Tennis Academy)",
     "city": "Bellevue",
     "address": "13203 NE 16th St, Bellevue, WA 98005",
-    "indoor_outdoor": "both",
-    "number_of_courts": "unknown",
+    "indoor_outdoor": "indoor",
+    "number_of_courts": 4,
     "lighted": true,
     "free_or_paid": "Paid public, no membership; CourtReserve rentals 30-min increments",
     "cost_category": "paid",
@@ -983,7 +983,7 @@
     "lat": 47.6239,
     "lng": -122.1633,
     "lat_lng_approx": true,
-    "notes": "BTA full indoor courts 1-4 verified Dec 2026 plus half/singles + kids courts excluded; outdoor also present, total count conflicting in sources (address also listed as 13203 NE Spring Blvd)"
+    "notes": "Indoor only — no outdoor courts (confirmed by local player Dec 29, 2026; Gorin website copy mentioning outdoor courts at Bellevue is incorrect). 4 full-size indoor courts (BTA 1-4 verified Dec 2026) plus smaller half/singles + kids hitting courts excluded from count (address also listed as 13203 NE Spring Blvd)"
   },
   {
     "name": "Gorin Tennis Redmond (RTC)",
@@ -996,11 +996,11 @@
     "cost_category": "paid",
     "hours": "Daily ~5:30am-11:30pm court starts",
     "booking_system_or_website": "CourtReserve https://app.courtreserve.com/Online/Reservations/Bookings/7306?sId=17101 ; https://www.gorintennis.com/our-washington-locations",
-    "surface": "hard indoor",
+    "surface": "hard (indoor + outdoor)",
     "lat": 47.6922,
     "lng": -122.0284,
     "lat_lng_approx": true,
-    "notes": "9 full indoor courts RTC 1-6,8,9,10 verified Dec 2026, plus half/singles #7 and kids #11; outdoor/pickleball also"
+    "notes": "Indoor + outdoor courts (Gorin Redmond page: reserve indoor or outdoor courts; confirmed by local player Dec 29, 2026). 9 full courts RTC 1-6,8,9,10 verified Dec 2026 (indoor/outdoor split not verified), plus half/singles #7 and kids #11 excluded; pickleball also"
   },
   {
     "name": "Gorin Sports Tukwila",
