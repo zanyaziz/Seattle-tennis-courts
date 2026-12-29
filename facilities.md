@@ -1,32 +1,35 @@
 # Seattle + Eastside Tennis Facilities Database
 
-Researched Dec 29, 2026. **115 facilities, ~392 courts** (where counts known). Data: `facilities.json` (same folder). Lat/lng approximate (`lat_lng_approx: true`) — good for map dots, not navigation.
+Researched Dec 29, 2026. **143 facilities, ~499 courts** (where counts known). Data: `facilities.json` (same folder). Lat/lng approximate (`lat_lng_approx: true`) — good for map dots, not navigation.
 
 ## Counts
 
 - Seattle: 60
 - Bellevue: 10
+- Kirkland: 9
+- Bothell: 7
 - Redmond: 5
-- Kirkland: 5
+- Woodinville: 5
+- Mill Creek: 5
 - Mercer Island: 4
 - Sammamish: 4
 - Shoreline: 4
+- Snoqualmie: 4
+- Lynnwood: 4
 - Tukwila: 3
+- Mountlake Terrace: 3
 - Issaquah: 3
 - Renton: 3
-- Woodinville: 2
+- Kenmore: 3
+- Brier: 2
 - Edmonds: 1
-- Mountlake Terrace: 1
 - Kent: 1
 - Newcastle: 1
 - Lake Forest Park: 1
-- Bothell: 1
-- Kenmore: 1
-- Snoqualmie: 4
 - North Bend: 1
 
-- Indoor only: 9; both indoor+outdoor: 10; outdoor only: 96
-- Lighted: 40; unlighted: 39; partial: 2; unknown: 34
+- Indoor only: 9; both indoor+outdoor: 11; outdoor only: 123
+- Lighted: 48; unlighted: 47; partial: 2; unknown: 46
 
 ## How booking / cost works
 - **Seattle Parks outdoor (most Seattle entries):** free walk-on when not reserved; optional reservation $16/hr via ActiveNet/Amy Yee (206) 684-4764, at least 24h ahead, no same-day outdoor reservations. Official court-by-court table (surface, lights, backboard): https://atomicdesign.seattle.gov/parks/reserve/tennis-courts
@@ -188,3 +191,39 @@ Researched Dec 29, 2026. **115 facilities, ~392 courts** (where counts known). D
 - Snoqualmie/North Bend added Dec 29, 2026: Jeanne Hansen (1), Snoqualmie Community Park (3, same courts sometimes listed as Cascade View Elementary), Carmichael Park (1), Mount Si HS (6), E.J. Roberts Park North Bend (2 per city; OSM maps 3 incl. multi-use). Si View Park/Neighborhood Park courts are basketball/pickleball multi-use per City of North Bend 2026 Parks Element (tennis total = E.J. Roberts 2), so not listed as tennis.
 - Hours are park/club hours where court-specific hours unpublished; verify before visiting, especially holidays/seasonal light shutoffs (Seattle turns most outdoor lights off in winter except year-round sites like Lower Woodland, Jefferson, Meadowbrook, Miller, Rainier, Solstice, Cal Anderson).
 
+
+
+## Bothell-area audit additions (Dec 29, 2026)
+
+Added Bothell/Kenmore/Brier/Mill Creek/Lynnwood/Mountlake Terrace/north Kirkland/Woodinville school, park, and club courts verified in web research; pickleball-only sites excluded (Brickyard Road, Conifer View, William Penn, Royal Oaks, Rhododendron, Gateway MS, Cottage Lake unverified). School public access/hours marked unverified where not confirmed; Evergreen Playfield renovation status flagged.
+
+| Facility | City | Type | Courts | Lighted | Free/Paid | Address |
+|---|---|---|---|---|---|---|
+| North Creek High School | Bothell | outdoor | 6 | unknown | Free walk-on evenings/weekends when not reserved; paid NSD rental for reserved use | 3613 191st Place SE, Bothell, WA 98012 |
+| Canyon Park Middle School | Bothell | outdoor | 4 | unknown | Free walk-on evenings/weekends when not reserved; paid NSD rental for reserved use | 23723 23rd Avenue SE, Bothell, WA 98021 |
+| Skyview Middle School | Bothell | outdoor | 4 | unknown | Free walk-on evenings/weekends when not reserved; paid NSD rental for reserved use | 21404 35th Avenue SE, Bothell, WA 98021 |
+| Northshore Middle School | Bothell | outdoor | 4 | unknown | Free walk-on evenings/weekends when not reserved; paid NSD rental for reserved use | 12101 NE 160th Street, Bothell, WA 98011 |
+| Lynnwood High School | Bothell | outdoor | 5 | True | School courts; public access unverified | 18218 North Rd, Bothell, WA 98012 |
+| UW Bothell / Cascadia College ARC Sports & Recreation Complex | Bothell | outdoor | 2 | True | Restricted: UW Bothell/Cascadia students free; staff/faculty via ARC membership | 18345 Campus Way NE, Bothell, WA 98011 |
+| Kenmore Middle School | Kenmore | outdoor | 3 | unknown | Free walk-on evenings/weekends when not reserved; paid NSD rental for reserved use | 20323 66th Avenue NE, Kenmore, WA 98028 |
+| Agua Club | Kenmore | outdoor | 2 | False | Private membership | 18282 58th Ave NE, Kenmore, WA 98028 |
+| Brier Park | Brier | outdoor | 2 | False | Free/public park | 2435 228th St SW, Brier, WA 98036 |
+| Bobcat Park | Brier | outdoor | 1 | unknown | Free/public park | 3140 236th St SW, Brier, WA 98036 |
+| Heron Park | Mill Creek | outdoor | 1 | unknown | Free, first-come | 2701 155th St SE, Mill Creek, WA 98012 |
+| Highlands Park | Mill Creek | outdoor | 1 | unknown | Free, first-come | 16123 Highlands Blvd SE, Mill Creek, WA 98012 |
+| Mill Creek Tennis Club | Mill Creek | both | 6 | True | Paid members only; guest $28+tax with member | 15505 Country Club Dr, Mill Creek, WA 98012 |
+| Henry M. Jackson High School | Mill Creek | outdoor | 8 | True | School courts; public access unverified | 1508 136th St SE, Mill Creek, WA 98012 |
+| Heatherwood Middle School | Mill Creek | outdoor | 4 | False | School courts; public access unverified | 1419 Trillium Blvd SE, Mill Creek, WA 98012 |
+| Lynndale Park | Lynnwood | outdoor | 4 | True | Free/public park | 18927 72nd Avenue West, Lynnwood, WA 98036 |
+| South Lynnwood Park | Lynnwood | outdoor | 2 | unknown | Free/public park | 20915 61st Avenue West, Lynnwood, WA 98036 |
+| Pioneer Park | Lynnwood | outdoor | 2 | unknown | Free/public park | 18400 36th Ave W, Lynnwood, WA 98037 |
+| Meadowdale High School | Lynnwood | outdoor | 5 | unknown | School courts; public access unverified | 6002 168th St SW, Lynnwood, WA 98037 |
+| Evergreen Playfield Complex | Mountlake Terrace | outdoor | 3 | True | Free/public park | 22205 56th Ave W, Mountlake Terrace, WA 98043 |
+| Mountlake Terrace High School | Mountlake Terrace | outdoor | 5 | True | School courts; public access unverified | 21801 44th Ave W, Mountlake Terrace, WA 98043 |
+| Juanita High School | Kirkland | outdoor | 6 | unknown | School courts; casual free reported, organized rental paid | 10601 NE 132nd St, Kirkland, WA 98034 |
+| Finn Hill Middle School | Kirkland | outdoor | 4 | False | School courts; rental paid, casual fee unknown | 8040 NE 132nd St, Kirkland, WA 98034 |
+| Kamiakin Middle School | Kirkland | outdoor | 4 | False | School courts; casual free reported, organized rental paid | 14111 132nd Ave NE, Kirkland, WA 98034 |
+| Lake Washington High School | Kirkland | outdoor | 6 | False | School courts; casual free reported, organized rental paid | 12033 NE 80th St, Kirkland, WA 98033 |
+| Woodinville High School | Woodinville | outdoor | 6 | True | Free walk-on evenings/weekends when not reserved; paid NSD rental for reserved use | 19819 136th Ave NE, Woodinville, WA 98072 |
+| Leota Middle School | Woodinville | outdoor | 3 | False | Free walk-on evenings/weekends when not reserved; paid NSD rental for reserved use | 19301 168th Ave NE, Woodinville, WA 98072 |
+| Timbercrest Middle School | Woodinville | outdoor | 4 | False | Free walk-on evenings/weekends when not reserved; paid NSD rental for reserved use | 19115 215th Way NE, Woodinville, WA 98077 |
