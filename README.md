@@ -16,8 +16,8 @@ $18.50, peak $26.50, late $16. ETC 75-min doubles from $14/person + tax.
 
 Open `map.html` for an interactive Leaflet/OpenStreetMap map of 279
 Seattle and Eastside indoor/outdoor tennis facilities from
-`facilities.json`, with filters for indoor/outdoor, lighting, free/paid,
-city and search. Clicking a dot or list item shows courts, hours, cost,
+`facilities.json`, with filters for indoor/outdoor, lighting, cost
+(Free or paid by default, Free, Paid, or Private clubs), city and search. Clicking a dot or list item shows courts, hours, cost,
 booking details and Google Maps directions.
 
 ## My club logins

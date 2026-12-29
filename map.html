@@ -75,12 +75,10 @@
     </label>
     <label>Cost
       <select id="cost">
-        <option value="">Free or paid</option>
+        <option value="free-or-paid" selected>Free or paid</option>
         <option value="free">Free</option>
         <option value="paid">Paid</option>
-        <option value="mixed">Free + paid options</option>
-        <option value="private">Private / membership / residents</option>
-        <option value="restricted">Restricted / access unknown</option>
+        <option value="private">Private clubs</option>
       </select>
     </label>
     <label>City<select id="city"><option value="">All cities</option></select></label>
@@ -98,7 +96,7 @@
     <section id="list" aria-label="Facility list"></section>
   </div>
   <footer>
-    <p>Facility details were compiled from city, parks and club sources. Pins are approximate where marked in the data; lighting or court counts shown as unknown were not reliably published. Confirm hours, access and reservations with the facility before going. Map © OpenStreetMap contributors.</p>
+    <p>Facility details were compiled from city, parks and club sources. Pins are approximate where marked in the data; lighting or court counts shown as unknown were not reliably published. Cost filter: Free = truly free walk-on (incl. school/university outdoor courts and parks with only optional reservations); Paid = reservation/payment required; Private clubs = paid plus membership/subscription or residents-only, shown only when selected. Confirm hours, access and reservations with the facility before going. Map © OpenStreetMap contributors.</p>
   </footer>
 </main>
 
@@ -126,20 +124,15 @@ function typeLabel(value) {
   return value === 'both' ? 'Indoor + outdoor' : value === 'indoor' ? 'Indoor' : 'Outdoor';
 }
 function costClass(facility) {
-  if (['free','paid','mixed','private','restricted'].includes(facility.cost_category)) return facility.cost_category;
+  if (['free','paid','private'].includes(facility.cost_category)) return facility.cost_category;
   const text = String(facility.free_or_paid || '').toLowerCase().trim();
-  // Truly paid = public can pay to book (no membership required).
-  if (text.startsWith('paid public') || text.startsWith('paid pass')) return 'paid';
-  if (/private|members only|membership required|residents only|hoa residents|gated|lot a owners|deeded membership|paid - membership|klahanie hoa/.test(text)) return 'private';
-  if (text.includes('paid reservations')) return 'mixed';
-  // Schools / restricted / unverified access are never "paid" by default.
-  if (/unknown|unverified|unconfirmed|restricted|often locked|students\/staff|varsity|uw affiliates|hoa park/.test(text)) return 'restricted';
-  const hasFree = text.includes('free');
-  const hasPaid = text.includes('paid') || text.includes('$') || text.includes('fee') || text.includes('rental');
-  if (hasFree && hasPaid) return 'mixed';
-  if (hasFree) return 'free';
-  if (hasPaid) return 'paid';
-  return 'restricted';
+  // Private clubs: paid plus a monthly/yearly membership, HOA or residents-only access.
+  if (/private|members only|membership required|residents only|hoa|gated|lot a owners|deeded membership|paid - membership|klahanie/.test(text)) return 'private';
+  // Paid: a reservation/payment is required to play (city booking or pay-per-use club).
+  // Optional reservations on free walk-on courts, and school/university outdoor
+  // courts, count as Free.
+  if (text.startsWith('paid public') || text.startsWith('paid pass') || text.startsWith('paid indoor') || text.startsWith('restricted paid') || text.includes('free drop-in unknown; paid reservations')) return 'paid';
+  return 'free';
 }
 function facilityUrls(facility) {
   const text = String(facility.booking_system_or_website || '');
@@ -190,7 +183,9 @@ function matches(facility) {
   if (type === 'has-outdoor' && !['outdoor','both'].includes(facility.indoor_outdoor)) return false;
   if (['indoor','outdoor','both'].includes(type) && facility.indoor_outdoor !== type) return false;
   if (lighted && String(facility.lighted) !== lighted) return false;
-  if (cost && costClass(facility) !== cost) return false;
+  // Default "Free or paid" shows Free + Paid only; Private clubs appear when selected.
+  if (cost === 'free-or-paid' && costClass(facility) === 'private') return false;
+  if (cost && cost !== 'free-or-paid' && costClass(facility) !== cost) return false;
   if (city && facility.city !== city) return false;
   return true;
 }
