@@ -200,9 +200,9 @@ else if(mode==='points'){rows=Object.values(st).sort((a,b)=>b.points-a.points||b
 else{rows=Object.values(st).sort((a,b)=>b.gamesWon-a.gamesWon||b.wins-a.wins);}
 const expl={
 games:'<b>Games</b> = ranked by total games won (practice + USTA). Played / Won / Lost shown so volume is visible.',
-ladder:'<b>Ladder</b> = challenge ladder, seeded by the original Points order. Singles only: if the lower-ranked player wins, the two players <b>swap ranks</b> (e.g. #7 beats #1 → they trade places). Higher-ranked winner = no change. Doubles never moves the ladder.',
+ladder:'<b>King of the Hill</b> = challenge ladder, seeded by the original Points order. Singles only: if the lower-ranked player wins, the two players <b>swap ranks</b> (e.g. #7 beats #1 → they trade places). Higher-ranked winner = no change. Doubles never moves the ladder.',
 points:'<b>Points</b> = (games won ÷ sets played) + match wins. Formula: <b>Pts = GW/SP + W</b>. Deciding 1–0 match tiebreak excluded. Practice + USTA results both count.'};
-el.innerHTML=`<div class="toggle">${['games','ladder','points'].map(m=>`<button data-m="${m}" class="${mode===m?'on':''}">${m[0].toUpperCase()+m.slice(1)}</button>`).join('')}</div>
+el.innerHTML=`<div class="toggle">${[['games','Games'],['ladder','King of the Hill'],['points','Points']].map(([m,label])=>`<button data-m="${m}" class="${mode===m?'on':''}">${label}</button>`).join('')}</div>
 <div class="expl"><b>How scoring works</b><br>${expl[mode]}<br><span class="small">Tap a player for their page. Deep link: zanyaziz.com/hitmen?zain+aziz</span></div>
 <div class="card"><table class="lad"><colgroup><col class="c-rank"><col class="c-player"><col class="c-wl"><col class="c-games"><col class="c-pts"></colgroup>
 <tr><th class="c-rank">#</th><th class="c-player">Player</th><th class="c-wl">W–L</th><th class="c-games">${mode==='games'?'Played·Won·Lost':'Games'}</th><th class="c-pts">Pts</th></tr>
