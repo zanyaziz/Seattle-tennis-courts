@@ -1,0 +1,243 @@
+{
+ "season": "2027 Adult 40 & Over 3.5 Men",
+ "note": "Season not started \u2014 all teams 0\u20130. Opponent rosters/stats loading.",
+ "teams": [
+  {
+   "id": "fc",
+   "name": "FC-The Toughest Guys-Mar",
+   "short": "FC",
+   "captain": "Richard Mar",
+   "coCaptain": null,
+   "facility": "Forest Crest",
+   "roster": [],
+   "wins": 0,
+   "losses": 0,
+   "courtsWon": 0,
+   "courtsLost": 0,
+   "setsWon": 0,
+   "setsLost": 0,
+   "gamesWon": 0,
+   "gamesLost": 0
+  },
+  {
+   "id": "etc",
+   "name": "ETC-Box 3.5M",
+   "short": "ETC",
+   "captain": "Robert Box",
+   "coCaptain": "Dimitris Voutsas",
+   "facility": "Eastside Tennis Center",
+   "roster": [],
+   "wins": 0,
+   "losses": 0,
+   "courtsWon": 0,
+   "courtsLost": 0,
+   "setsWon": 0,
+   "setsLost": 0,
+   "gamesWon": 0,
+   "gamesLost": 0
+  },
+  {
+   "id": "betc",
+   "name": "BETC-Love Means Nothing-Guber",
+   "short": "BETC",
+   "captain": "Eugene Guber",
+   "coCaptain": "Matt Topping",
+   "facility": "Boeing Employees Tennis Club",
+   "roster": [],
+   "wins": 0,
+   "losses": 0,
+   "courtsWon": 0,
+   "courtsLost": 0,
+   "setsWon": 0,
+   "setsLost": 0,
+   "gamesWon": 0,
+   "gamesLost": 0
+  },
+  {
+   "id": "hitmen",
+   "name": "BTA-Hitmen-Aziz",
+   "short": "Hitmen",
+   "captain": "Zain Aziz",
+   "coCaptain": null,
+   "facility": "Gorin Bellevue",
+   "roster": [
+    {
+     "name": "Aafiq Akram",
+     "ntrp": "3.0"
+    },
+    {
+     "name": "Amit Mahajan",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Corey Klein",
+     "ntrp": "3.0"
+    },
+    {
+     "name": "Fang Li",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Heng Liu",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Lik Wong",
+     "ntrp": "3.0"
+    },
+    {
+     "name": "Naveed Aziz",
+     "ntrp": "3.0"
+    },
+    {
+     "name": "Ravendar Lal",
+     "ntrp": "3.0"
+    },
+    {
+     "name": "Rich Gacer",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Samarth Das",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Uchenna Nwanyanwu",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Zain Aziz",
+     "ntrp": "3.5"
+    }
+   ],
+   "isHitmen": true,
+   "wins": 0,
+   "losses": 0,
+   "courtsWon": 0,
+   "courtsLost": 0,
+   "setsWon": 0,
+   "setsLost": 0,
+   "gamesWon": 0,
+   "gamesLost": 0
+  },
+  {
+   "id": "cp",
+   "name": "CP-TheAfterprty40+2027-Ensing",
+   "short": "CP",
+   "captain": "Michael Ensing",
+   "coCaptain": "Pat Nevin",
+   "facility": "Central Park",
+   "roster": [],
+   "wins": 0,
+   "losses": 0,
+   "courtsWon": 0,
+   "courtsLost": 0,
+   "setsWon": 0,
+   "setsLost": 0,
+   "gamesWon": 0,
+   "gamesLost": 0
+  },
+  {
+   "id": "tcsp",
+   "name": "TCSP-Au-Yeung",
+   "short": "TCSP",
+   "captain": "Jeff Au-Yeung",
+   "coCaptain": null,
+   "facility": "Tennis Center Sand Point",
+   "roster": [],
+   "wins": 0,
+   "losses": 0,
+   "courtsWon": 0,
+   "courtsLost": 0,
+   "setsWon": 0,
+   "setsLost": 0,
+   "gamesWon": 0,
+   "gamesLost": 0
+  },
+  {
+   "id": "pl",
+   "name": "PL-Aces & Lobs-Wadhwa",
+   "short": "PL",
+   "captain": "Amit Wadhwa",
+   "coCaptain": "Vishwanath Nayak",
+   "facility": "Pine Lake",
+   "roster": [],
+   "wins": 0,
+   "losses": 0,
+   "courtsWon": 0,
+   "courtsLost": 0,
+   "setsWon": 0,
+   "setsLost": 0,
+   "gamesWon": 0,
+   "gamesLost": 0
+  },
+  {
+   "id": "stc",
+   "name": "STC-3.5 JV-Brown",
+   "short": "STC",
+   "captain": "Ian Brown",
+   "coCaptain": "Patrick Brem",
+   "facility": "Seattle Tennis Club",
+   "roster": [],
+   "wins": 0,
+   "losses": 0,
+   "courtsWon": 0,
+   "courtsLost": 0,
+   "setsWon": 0,
+   "setsLost": 0,
+   "gamesWon": 0,
+   "gamesLost": 0
+  },
+  {
+   "id": "mi",
+   "name": "MI-Wannabe's-Mattox",
+   "short": "MI",
+   "captain": "Steve Mattox",
+   "coCaptain": "Per Noren",
+   "facility": "Mercer Island",
+   "roster": [],
+   "wins": 0,
+   "losses": 0,
+   "courtsWon": 0,
+   "courtsLost": 0,
+   "setsWon": 0,
+   "setsLost": 0,
+   "gamesWon": 0,
+   "gamesLost": 0
+  },
+  {
+   "id": "bc",
+   "name": "BC-Sandwith-Farokhzad",
+   "short": "BC",
+   "captain": "Houman Farokhzad",
+   "coCaptain": "David Sandwith",
+   "facility": "Bellevue Club",
+   "roster": [],
+   "wins": 0,
+   "losses": 0,
+   "courtsWon": 0,
+   "courtsLost": 0,
+   "setsWon": 0,
+   "setsLost": 0,
+   "gamesWon": 0,
+   "gamesLost": 0
+  },
+  {
+   "id": "aytc",
+   "name": "AYTC-Moore",
+   "short": "AYTC",
+   "captain": "Chris Moore",
+   "coCaptain": null,
+   "facility": "Amy Yee Tennis Center",
+   "roster": [],
+   "wins": 0,
+   "losses": 0,
+   "courtsWon": 0,
+   "courtsLost": 0,
+   "setsWon": 0,
+   "setsLost": 0,
+   "gamesWon": 0,
+   "gamesLost": 0
+  }
+ ]
+}
