@@ -253,7 +253,7 @@ ${myResults.length?[...myResults].reverse().map(r=>{const won=(r.winner==='A'?r.
 <div class="card"><h3 style="margin:4px 0">USTA history — last 1 year</h3>
 ${hist?`<p class="small">Source: ${hist.source||'public records'} · dynamic ratings are third-party estimates, not official USTA.${hist.notes?' '+hist.notes:''}</p>
 ${histMatches.length?`<div class="scrollx"><table class="mini"><tr><th>Date</th><th>Level</th><th>Fmt</th><th>Partner</th><th>Opponent(s)</th><th>Score</th><th>R</th><th>Dyn</th><th>Opp dyn</th></tr>
-${[...histMatches].sort((a,b)=>b.date.localeCompare(a.date)).map(m=>`<tr><td>${m.date}</td><td>${m.level||''}</td><td>${m.format==='singles'?'S':'D'}</td><td>${m.partner||'—'}</td><td>${(m.opponents||[]).join(' & ')}</td><td>${m.score||''}</td><td class="${m.result==='W'?'win':'loss'}">${m.result}</td><td>${m.playerDynamic??'—'}</td><td>${m.opponentDynamic??'—'}</td></tr>`).join('')}
+${[...histMatches].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(m=>`<tr><td>${m.date}</td><td>${m.level||''}</td><td>${m.format==='singles'?'S':'D'}</td><td>${m.partner||'—'}</td><td>${(m.opponents||[]).join(' & ')}</td><td>${m.score||''}</td><td class="${m.result==='W'?'win':'loss'}">${m.result}</td><td>${m.playerDynamic??'—'}</td><td>${m.opponentDynamic??'—'}</td></tr>`).join('')}
 </table></div>`:'<p class="small">No USTA matches found in the last year.</p>'}`:'<p class="small">USTA history unavailable for this player.</p>'}
 </div>`;
 document.getElementById('backLad').onclick=e=>{e.preventDefault();playerView=null;tab='lad';history.pushState({},'',location.pathname);render();};}
