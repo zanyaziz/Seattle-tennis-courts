@@ -1,1 +1,1688 @@
-{"players":{}}
+{
+ "updatedAt": "2027-01-02T04:22:05.291247+00:00",
+ "window": "2026-01-01 to 2027-01-01",
+ "note": "USTA history from public sources (TennisRecord/TrackMyRating/BagelBreadstick/TennisLink); dynamic ratings third-party estimates; scores normalized to player perspective; partial coverage labeled per player.",
+ "players": {
+  "Zain Aziz": {
+   "source": "trackmyrating.com/players/2018729843 (crawled 2027-01-02); parent-known stats",
+   "dynamicEstimate": 3.42,
+   "matches": [
+    {
+     "date": null,
+     "level": null,
+     "format": null,
+     "partner": null,
+     "opponents": null,
+     "score": "5-7, 6-3, 1-0",
+     "result": "W",
+     "playerDynamic": 3.35,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": null,
+     "partner": null,
+     "opponents": null,
+     "score": "6-3, 3-6, 0-1",
+     "result": "L",
+     "playerDynamic": 3.06,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": null,
+     "partner": null,
+     "opponents": null,
+     "score": "4-6, 7-5, 0-1",
+     "result": "L",
+     "playerDynamic": 3.07,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": null,
+     "partner": null,
+     "opponents": null,
+     "score": "6-2, 6-3",
+     "result": "W",
+     "playerDynamic": 3.32,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": null,
+     "partner": null,
+     "opponents": null,
+     "score": "6-3, 7-6",
+     "result": "W",
+     "playerDynamic": 3.86,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": null,
+     "partner": null,
+     "opponents": null,
+     "score": "6-4, 6-4",
+     "result": "W",
+     "playerDynamic": 3.24,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-03-30",
+     "level": "3.5",
+     "format": "singles",
+     "partner": null,
+     "opponents": null,
+     "score": "6-4, 3-6, 0-1",
+     "result": "L",
+     "playerDynamic": 2.92,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": null,
+     "partner": null,
+     "opponents": null,
+     "score": "6-2, 6-4",
+     "result": "W",
+     "playerDynamic": 3.81,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-03-22",
+     "level": "3.5",
+     "format": "doubles",
+     "partner": "Ethan Stakoff",
+     "opponents": null,
+     "score": "6-3",
+     "result": "W",
+     "playerDynamic": 3.53,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-03-21",
+     "level": "3.5",
+     "format": "doubles",
+     "partner": "Ethan Stakoff",
+     "opponents": null,
+     "score": "5-6",
+     "result": "L",
+     "playerDynamic": 3.34,
+     "opponentDynamic": null
+    }
+   ],
+   "summary": {
+    "known2026": {
+     "singles": "1-1",
+     "doubles": "19-4"
+    },
+    "listedMatches": {
+     "total": 10,
+     "overall": "6-4",
+     "singles": "0-1",
+     "doubles": "1-1",
+     "mixed": "0-0",
+     "unknownFormat": "5-2",
+     "2026dated": "1-2",
+     "2027dated": "0-0",
+     "undated": "5-2"
+    },
+    "listedGamesByLevel": {
+     "unknown": {
+      "gamesWon": 80,
+      "gamesLost": 58,
+      "matches": 7
+     },
+     "3.5": {
+      "gamesWon": 20,
+      "gamesLost": 19,
+      "matches": 3
+     }
+    }
+   },
+   "notes": "PARTIAL: TrackMyRating text extraction dropped most opponent names, dates, levels/formats for the most-recent segment above 2026-03-30; undated rows are in page order (most recent first) and presumed 2026, not verified. Mixed-doubles segment on page (many W, Jan-Mar 2026 Lord of the Strings timeframe) omitted for lack of dates/opponents. Dynamic ~3.42 is parent-known third-party estimate."
+  },
+  "Amit Mahajan": {
+   "source": "trackmyrating.com/players/2018330155 (crawled 2027-01-02); parent-known dynamic",
+   "dynamicEstimate": "3.35-3.44",
+   "matches": [
+    {
+     "date": null,
+     "level": null,
+     "format": null,
+     "partner": null,
+     "opponents": null,
+     "score": "6-4, 6-7, 0-1",
+     "result": "L",
+     "playerDynamic": 3.34,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": null,
+     "partner": null,
+     "opponents": null,
+     "score": "6-1, 6-3",
+     "result": "W",
+     "playerDynamic": 3.54,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": null,
+     "partner": null,
+     "opponents": null,
+     "score": "6-0, 6-2",
+     "result": "W",
+     "playerDynamic": 3.97,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": null,
+     "partner": null,
+     "opponents": null,
+     "score": "6-2, 6-2",
+     "result": "W",
+     "playerDynamic": 3.79,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": null,
+     "partner": null,
+     "opponents": null,
+     "score": "7-6, 6-2",
+     "result": "W",
+     "playerDynamic": 3.45,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": null,
+     "partner": null,
+     "opponents": null,
+     "score": "4-6, 6-6",
+     "result": "L",
+     "playerDynamic": 3.35,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": null,
+     "partner": null,
+     "opponents": null,
+     "score": "6-4, 6-0",
+     "result": "W",
+     "playerDynamic": 3.19,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": "mixed doubles",
+     "partner": null,
+     "opponents": null,
+     "score": "6-3, 7-6",
+     "result": "W",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": "mixed doubles",
+     "partner": null,
+     "opponents": null,
+     "score": "0-6, 1-6",
+     "result": "L",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": "mixed doubles",
+     "partner": null,
+     "opponents": null,
+     "score": "7-5, 6-2",
+     "result": "W",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": "mixed doubles",
+     "partner": null,
+     "opponents": null,
+     "score": "6-2, 6-2",
+     "result": "W",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": "mixed doubles",
+     "partner": null,
+     "opponents": null,
+     "score": "1-6, 2-6",
+     "result": "L",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": "mixed doubles",
+     "partner": null,
+     "opponents": null,
+     "score": "5-7, 4-6",
+     "result": "L",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": null,
+     "partner": null,
+     "opponents": null,
+     "score": "6-4, 6-1",
+     "result": "W",
+     "playerDynamic": 3.61,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": null,
+     "partner": null,
+     "opponents": null,
+     "score": "6-4, 6-3",
+     "result": "W",
+     "playerDynamic": 3.52,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": null,
+     "partner": null,
+     "opponents": null,
+     "score": "6-3, 6-4",
+     "result": "W",
+     "playerDynamic": 3.56,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": null,
+     "partner": null,
+     "opponents": null,
+     "score": "6-3, 2-6, 1-0",
+     "result": "W",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": null,
+     "partner": null,
+     "opponents": null,
+     "score": "3-6, 6-2, 0-1",
+     "result": "L",
+     "playerDynamic": 3.31,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": null,
+     "partner": null,
+     "opponents": null,
+     "score": "6-2, 6-1",
+     "result": "W",
+     "playerDynamic": 3.82,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": null,
+     "partner": null,
+     "opponents": null,
+     "score": "6-4, 5-7, 0-1",
+     "result": "L",
+     "playerDynamic": 3.08,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": null,
+     "partner": null,
+     "opponents": null,
+     "score": "4-6, 6-4, 0-1",
+     "result": "L",
+     "playerDynamic": 3.47,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": null,
+     "partner": null,
+     "opponents": null,
+     "score": "4-6, 6-7",
+     "result": "L",
+     "playerDynamic": 3.2,
+     "opponentDynamic": null
+    }
+   ],
+   "summary": {
+    "listedMatches": {
+     "total": 22,
+     "overall": "13-9",
+     "singles": "0-0",
+     "doubles": "0-0",
+     "mixed": "3-3",
+     "unknownFormat": "10-6",
+     "2026dated": "0-0",
+     "2027dated": "0-0",
+     "undated": "13-9"
+    },
+    "listedGamesByLevel": {
+     "unknown": {
+      "gamesWon": 230,
+      "gamesLost": 175,
+      "matches": 22
+     }
+    }
+   },
+   "notes": "PARTIAL/UNDATED: extraction dropped ALL dates, opponents, partners, levels for Amit; rows are most-recent-first page order, presumed largely 2026 but unverified and may include late 2025. Page shows dynamic easing 3.44->3.39 after 2nd-listed match. Luc Do page: Amit as partner 6-1 (all-time on that page)."
+  },
+  "Rich Gacer": {
+   "source": "trackmyrating.com/players/2000583844 (crawled 2027-01-02); parent-known",
+   "dynamicEstimate": "3.33-3.38",
+   "matches": [
+    {
+     "date": "2026-01-14",
+     "level": null,
+     "format": "singles",
+     "partner": null,
+     "opponents": null,
+     "score": "1-6, 0-6",
+     "result": "L",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": null,
+     "partner": null,
+     "opponents": null,
+     "score": "2-6, 2-6",
+     "result": "L",
+     "playerDynamic": 2.96,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": null,
+     "partner": null,
+     "opponents": null,
+     "score": "6-4, 5-7, 0-1",
+     "result": "L",
+     "playerDynamic": 3.63,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": null,
+     "partner": null,
+     "opponents": null,
+     "score": "3-6, 6-5",
+     "result": "L",
+     "playerDynamic": 3.7,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": null,
+     "partner": null,
+     "opponents": null,
+     "score": "7-5, 6-3",
+     "result": "W",
+     "playerDynamic": 4.01,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": null,
+     "partner": null,
+     "opponents": null,
+     "score": "6-4, 5-7, 0-1",
+     "result": "L",
+     "playerDynamic": 3.75,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": null,
+     "partner": null,
+     "opponents": null,
+     "score": "2-6, 3-6",
+     "result": "L",
+     "playerDynamic": 3.31,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": null,
+     "partner": null,
+     "opponents": null,
+     "score": "3-6, 2-6",
+     "result": "L",
+     "playerDynamic": 3.18,
+     "opponentDynamic": null
+    }
+   ],
+   "summary": {
+    "listedMatches": {
+     "total": 8,
+     "overall": "1-7",
+     "singles": "0-1",
+     "doubles": "0-0",
+     "mixed": "0-0",
+     "unknownFormat": "1-6",
+     "2026dated": "0-1",
+     "2027dated": "0-0",
+     "undated": "1-6"
+    },
+    "listedGamesByLevel": {
+     "unknown": {
+      "gamesWon": 59,
+      "gamesLost": 89,
+      "matches": 8
+     }
+    }
+   },
+   "notes": "Only 8 matches listed above 2025-07-31 on page; undated 7 fall between 2025-07-31 and 2026-01-14 (order most-recent-first), so some may be late-2025, not all 2026. Opponents/levels dropped in extraction. Page: dynamic eased 3.34->3.33. Parent-known: losses at 4.0/combined (2025 page rows confirm 4.0 singles tourney/league play, e.g. 2025-04-11 WSC-Chin #2 Singles 4.0 L 4-6,2-6). Lun Chen page: Rich (was 3.38) with Jim Waters lost 2-6,0-6, date not extracted."
+  },
+  "Fang Li": {
+   "source": "trackmyrating.com/players/2018576952 (Seattle directory, listed 3.0); parent-known 3.5S",
+   "dynamicEstimate": null,
+   "matches": [
+    {
+     "date": "2026-09-11",
+     "level": null,
+     "format": "singles",
+     "partner": null,
+     "opponents": [
+      "Corey Klein"
+     ],
+     "score": "6-1, 6-2",
+     "result": "W",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-07-18",
+     "level": null,
+     "format": "singles",
+     "partner": null,
+     "opponents": [
+      "Calin Voichita"
+     ],
+     "score": "6-0, 7-6",
+     "result": "W",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-03-13",
+     "level": null,
+     "format": "singles",
+     "partner": null,
+     "opponents": [
+      "Vin Baylon"
+     ],
+     "score": "3-6, 3-6",
+     "result": "L",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    }
+   ],
+   "summary": {
+    "trackMyRatingAllTimeOnPage": {
+     "singles": "11-20",
+     "doubles": "0-1",
+     "totalMatches": 32,
+     "avgOpponent": 3.104,
+     "avgSelf": 3.043
+    },
+    "known2026TournamentSingles": "8-14",
+    "listedMatches": {
+     "total": 3,
+     "overall": "2-1",
+     "singles": "2-1",
+     "doubles": "0-0",
+     "mixed": "0-0",
+     "unknownFormat": "0-0",
+     "2026dated": "2-1",
+     "2027dated": "0-0",
+     "undated": "0-0"
+    },
+    "listedGamesByLevel": {
+     "unknown": {
+      "gamesWon": 31,
+      "gamesLost": 21,
+      "matches": 3
+     }
+    }
+   },
+   "notes": "GAP/DISCREPANCY: Seattle TrackMyRating Fang Li is listed NTRP 3.0, no dynamic shown, match list not extracted (only furthest-from-expectation rows above); parent-known says 3.5S, no dynamic, 2026 tournament singles 8-14. Identity/level mismatch unresolved - do not merge blindly. Partner Byron Chien 0-1 doubles (date unavailable)."
+  },
+  "Uchenna Nwanyanwu": {
+   "source": "trackmyrating.com/players/2019215061 (crawled 2027-01-02)",
+   "dynamicEstimate": 3.05,
+   "matches": [
+    {
+     "date": "2026-02-07",
+     "level": null,
+     "format": "singles",
+     "partner": null,
+     "opponents": [
+      "Mike Mietzner"
+     ],
+     "score": "7-6, 4-3",
+     "result": "W",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-04-18",
+     "level": null,
+     "format": "singles",
+     "partner": null,
+     "opponents": [
+      "Chanadejh Sakchalathorn"
+     ],
+     "score": "6-3, 6-3",
+     "result": "W",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-05-08",
+     "level": null,
+     "format": "doubles",
+     "partner": "Julian Weber",
+     "opponents": [
+      "Cheng Zhang",
+      "Austin Lu"
+     ],
+     "score": "0-6, 1-6",
+     "result": "L",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    }
+   ],
+   "summary": {
+    "trackMyRatingAllTimeOnPage": {
+     "singles": "15-8",
+     "doubles": "1-6",
+     "mixed": "4-4",
+     "totalMatches": 38,
+     "avgOpponent": 3.183,
+     "avgSelf": 3.061,
+     "number1Singles": "11-3"
+    },
+    "listedMatches": {
+     "total": 3,
+     "overall": "2-1",
+     "singles": "2-0",
+     "doubles": "0-1",
+     "mixed": "0-0",
+     "unknownFormat": "0-0",
+     "2026dated": "2-1",
+     "2027dated": "0-0",
+     "undated": "0-0"
+    },
+    "listedGamesByLevel": {
+     "unknown": {
+      "gamesWon": 24,
+      "gamesLost": 27,
+      "matches": 3
+     }
+    }
+   },
+   "notes": "PARTIAL: match list not extracted, only furthest-from-expectation 2026 rows + all-time-on-page summary (not 2026-only). Parent-known: 3.5C dynamic ~3.05, singles 15-8 (matches page all-time singles). Partners: Julian Weber 0-3, Timothy Greenzweig 0-2."
+  },
+  "Corey Klein": {
+   "source": "trackmyrating.com/players/2019279997 (Seattle directory, 3.0); tennisbump via opponent page",
+   "dynamicEstimate": 2.84,
+   "matches": [
+    {
+     "date": "2026-01-17",
+     "level": null,
+     "format": "singles",
+     "partner": null,
+     "opponents": [
+      "John Busby"
+     ],
+     "score": "2-6, 1-6",
+     "result": "L",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-06-26",
+     "level": null,
+     "format": "singles",
+     "partner": null,
+     "opponents": [
+      "Tony Liao"
+     ],
+     "score": "6-3, 6-2",
+     "result": "W",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-08-21",
+     "level": null,
+     "format": "singles",
+     "partner": null,
+     "opponents": [
+      "Jia Liu"
+     ],
+     "score": "6-2, 6-0",
+     "result": "W",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-08-23",
+     "level": null,
+     "format": "singles",
+     "partner": null,
+     "opponents": [
+      "Eric Cahoon"
+     ],
+     "score": "8-3",
+     "result": "W",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-09-11",
+     "level": null,
+     "format": "singles",
+     "partner": null,
+     "opponents": [
+      "Fang Li"
+     ],
+     "score": "1-6, 2-6",
+     "result": "L",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-11-08",
+     "level": null,
+     "format": "singles",
+     "partner": null,
+     "opponents": [
+      "Mohammad Tavassolian"
+     ],
+     "score": "3-8",
+     "result": "L",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-11-13",
+     "level": "combined/mixed",
+     "format": "mixed doubles",
+     "partner": "Katharina Lehmann",
+     "opponents": [
+      "Eric Fredricksen",
+      "Tracy Green"
+     ],
+     "score": "6-0, 7-6",
+     "result": "W",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    }
+   ],
+   "summary": {
+    "trackMyRatingAllTimeOnPage": {
+     "singles": "20-29",
+     "doubles": "1-1",
+     "mixed": "2-0",
+     "totalMatches": 53,
+     "avgOpponent": 2.834,
+     "avgSelf": 2.83
+    },
+    "listedMatches": {
+     "total": 7,
+     "overall": "4-3",
+     "singles": "3-3",
+     "doubles": "0-0",
+     "mixed": "1-0",
+     "unknownFormat": "0-0",
+     "2026dated": "4-3",
+     "2027dated": "0-0",
+     "undated": "0-0"
+    },
+    "listedGamesByLevel": {
+     "unknown": {
+      "gamesWon": 41,
+      "gamesLost": 42,
+      "matches": 6
+     },
+     "combined/mixed": {
+      "gamesWon": 13,
+      "gamesLost": 6,
+      "matches": 1
+     }
+    }
+   },
+   "notes": "PARTIAL: match list not extracted; dated rows from furthest-from-expectation + opponent pages (Jia Liu, Fang Li, Eric Fredricksen/TennisBump Nov 13, year assumed 2026 from 'Jan 2024-Nov 2026' range). Parent-known dynamic ~2.84, consistent with page avgSelf 2.83. Partners: Katharina Lehmann 1-0, Lik Wong 1-0, Sarah Smith 1-0, Kurt Nikaitani 0-1."
+  },
+  "Lik Wong": {
+   "source": "trackmyrating.com/players/2019055430 (crawled 2027-01-02)",
+   "dynamicEstimate": "2.85-2.90",
+   "matches": [
+    {
+     "date": "2026-11-07",
+     "level": "3.5",
+     "format": "singles",
+     "partner": null,
+     "opponents": null,
+     "score": "1-6, 4-6",
+     "result": "L",
+     "playerDynamic": 2.85,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-10-25",
+     "level": "3.5",
+     "format": "singles",
+     "partner": null,
+     "opponents": null,
+     "score": "6-1, 6-0",
+     "result": "W",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-10-24",
+     "level": "3.5",
+     "format": "singles",
+     "partner": null,
+     "opponents": null,
+     "score": "2-6, 3-6",
+     "result": "L",
+     "playerDynamic": 2.7,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-10-03",
+     "level": "3.0",
+     "format": "singles",
+     "partner": null,
+     "opponents": null,
+     "score": "6-7, 1-3",
+     "result": "L",
+     "playerDynamic": 2.4,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-09-26",
+     "level": "3.0",
+     "format": "singles",
+     "partner": null,
+     "opponents": null,
+     "score": "2-6, 2-6",
+     "result": "L",
+     "playerDynamic": 2.54,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-08-29",
+     "level": "3.5",
+     "format": "singles",
+     "partner": null,
+     "opponents": null,
+     "score": "3-6, 2-6",
+     "result": "L",
+     "playerDynamic": 2.81,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-08-29",
+     "level": "3.5",
+     "format": "singles",
+     "partner": null,
+     "opponents": null,
+     "score": "6-4, 2-6, 1-0",
+     "result": "W",
+     "playerDynamic": 3.34,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-08-23",
+     "level": "3.0",
+     "format": "singles",
+     "partner": null,
+     "opponents": null,
+     "score": "2-6, 4-6",
+     "result": "L",
+     "playerDynamic": 2.88,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-08-23",
+     "level": "3.0",
+     "format": "singles",
+     "partner": null,
+     "opponents": null,
+     "score": "1-6, 6-7",
+     "result": "L",
+     "playerDynamic": 3.01,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-08-22",
+     "level": "3.0",
+     "format": "singles",
+     "partner": null,
+     "opponents": null,
+     "score": "6-3, 4-6, 1-0",
+     "result": "W",
+     "playerDynamic": 3.14,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-08-22",
+     "level": "3.0",
+     "format": "singles",
+     "partner": null,
+     "opponents": null,
+     "score": "6-1, 6-1",
+     "result": "W",
+     "playerDynamic": 3.07,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-08-21",
+     "level": "3.0",
+     "format": "singles",
+     "partner": null,
+     "opponents": null,
+     "score": "6-4, 6-4",
+     "result": "W",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-08-13",
+     "level": "3.0",
+     "format": "singles",
+     "partner": null,
+     "opponents": null,
+     "score": "3-6, 6-7",
+     "result": "L",
+     "playerDynamic": 2.77,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-07-26",
+     "level": "3.5",
+     "format": "singles",
+     "partner": null,
+     "opponents": null,
+     "score": "5-7, 7-6, 1-0",
+     "result": "W",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-03-21",
+     "level": "3.0",
+     "format": "doubles",
+     "partner": "Rizwan Ahmed",
+     "opponents": null,
+     "score": "6-2, 4-6, 1-0",
+     "result": "W",
+     "playerDynamic": 3.01,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-03-07",
+     "level": "3.0",
+     "format": "singles",
+     "partner": null,
+     "opponents": null,
+     "score": "3-6, 7-5, 1-0",
+     "result": "W",
+     "playerDynamic": 2.55,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-02-28",
+     "level": "3.0",
+     "format": "singles",
+     "partner": null,
+     "opponents": null,
+     "score": "2-6, 6-3, 1-0",
+     "result": "W",
+     "playerDynamic": 2.76,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": "mixed doubles",
+     "partner": null,
+     "opponents": null,
+     "score": "5-7, 2-6",
+     "result": "L",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": "mixed doubles",
+     "partner": null,
+     "opponents": null,
+     "score": "1-6, 5-7",
+     "result": "L",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": "mixed doubles",
+     "partner": null,
+     "opponents": null,
+     "score": "3-6, 7-6, 0-1",
+     "result": "L",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": null,
+     "level": null,
+     "format": "mixed doubles",
+     "partner": null,
+     "opponents": null,
+     "score": "3-6, 6-4, 1-0",
+     "result": "W",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    }
+   ],
+   "summary": {
+    "trackMyRatingTotalMatchesOnPage": 82,
+    "listedMatches": {
+     "total": 21,
+     "overall": "10-11",
+     "singles": "8-8",
+     "doubles": "1-0",
+     "mixed": "1-3",
+     "unknownFormat": "0-0",
+     "2026dated": "9-8",
+     "2027dated": "0-0",
+     "undated": "1-3"
+    },
+    "listedGamesByLevel": {
+     "3.5": {
+      "gamesWon": 47,
+      "gamesLost": 60,
+      "matches": 6
+     },
+     "3.0": {
+      "gamesWon": 95,
+      "gamesLost": 107,
+      "matches": 11
+     },
+     "unknown": {
+      "gamesWon": 32,
+      "gamesLost": 48,
+      "matches": 4
+     }
+    }
+   },
+   "notes": "Best coverage. Dated rows above; opponents dropped in extraction. Undated mixed rows interleaved Aug-Oct 2026 on page. Two walkover W 6-0,6-0 at top (undated, excluded from games). Page dynamics: rose 2.83->2.87 (Oct 24), eased 2.93->2.92 (Aug 22), rose 2.81->2.83 (Mar, undated doubles W 4-6,6-4,1-0 not in dated list). Social/flex and non-TennisLink tourney matches included as listed; several flagged not counting toward year-end rating."
+  },
+  "Naveed Aziz": {
+   "source": "tennisbump.com/p/396570 (crawled 2026-12-16); rec.tennis via Kirk Myers page; parent-known",
+   "dynamicEstimate": 2.73,
+   "matches": [
+    {
+     "date": "2026-11-14",
+     "level": "combined 3.0/3.5",
+     "format": "mixed doubles",
+     "partner": "Meghan Bradner",
+     "opponents": [
+      "Seungwon Lee",
+      "Jinhong No"
+     ],
+     "score": "3-6, 6-2, 1-0",
+     "result": "W",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-12-10",
+     "level": "combined 2.5/3.5",
+     "format": "mixed doubles",
+     "partner": "Meghan Bradner",
+     "opponents": [
+      "Colin Bohn",
+      "Yasmine Hejazi"
+     ],
+     "score": "3-6, 7-6, 0-1",
+     "result": "L",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-12-13",
+     "level": "combined 3.0/3.5",
+     "format": "mixed doubles",
+     "partner": "Meghan Bradner",
+     "opponents": [
+      "Christina Vanburen",
+      "Kirk Myers"
+     ],
+     "score": "6-7, 5-7",
+     "result": "L",
+     "playerDynamic": null,
+     "opponentDynamic": 3.26
+    }
+   ],
+   "summary": {
+    "tennisBump": "Recent matches May 2024-Dec 2026, 22 more matches not extracted",
+    "listedMatches": {
+     "total": 3,
+     "overall": "1-2",
+     "singles": "0-0",
+     "doubles": "0-0",
+     "mixed": "1-2",
+     "unknownFormat": "0-0",
+     "2026dated": "1-2",
+     "2027dated": "0-0",
+     "undated": "0-0"
+    },
+    "listedGamesByLevel": {
+     "combined 3.0/3.5": {
+      "gamesWon": 20,
+      "gamesLost": 22,
+      "matches": 2
+     },
+     "combined 2.5/3.5": {
+      "gamesWon": 10,
+      "gamesLost": 12,
+      "matches": 1
+     }
+    }
+   },
+   "notes": "PARTIAL: only 3 most-recent TennisBump rows extracted, all mixed (marked not counting toward year-end). rec.tennis Dec 13: Naveed eNTRP 3.05 that day (partner Meghan Bradner 2.72, pair 2.89; opponents Christina Vanburen 3.33/Kirk Myers pair 3.26) - conflicts with parent-known ~2.73, different models/dates. No TrackMyRating player page found in search; Luc Do partner record Naveed 0-1 (older)."
+  },
+  "Aafiq Akram": {
+   "source": "bagelbreadstick.com/players/158510 (TennisLink-derived); trackmyrating.com/players/2010881937; TLS 2024",
+   "dynamicEstimate": 2.94,
+   "matches": [
+    {
+     "date": "2026-04-03",
+     "level": "18+ 3.5",
+     "format": "doubles",
+     "partner": "Cristian Gherghina",
+     "opponents": [
+      "Kai Deng",
+      "Harold Wu"
+     ],
+     "score": "1-6, 1-6",
+     "result": "L",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    }
+   ],
+   "notes": "Published 3.0, Woodinville. Only 1 USTA match in window (2026 season 0-1; on RTC-Hitmen-Aziz 18+ 3.5, playing up). Dynamic est: TrackMyRating classified-match average 2.942, TLS 2024 2.95 - estimate, not current official. Career TrackMyRating: 37 matches, singles 5-17, doubles 1-11, mixed 1-2, mostly pre-2025 (incl Hershey PA). Non-USTA Seattle flex league 2026: 2-1 singles (tennisnortheast) excluded. Opponent dynamics unavailable.",
+   "summary": {
+    "total": {
+     "W": 0,
+     "L": 1
+    },
+    "singles": {
+     "W": 0,
+     "L": 0
+    },
+    "doubles": {
+     "W": 0,
+     "L": 1
+    },
+    "mixedDoubles": {
+     "W": 0,
+     "L": 0
+    },
+    "byCalendarYear": {
+     "2026": {
+      "W": 0,
+      "L": 1
+     },
+     "2027": {
+      "W": 0,
+      "L": 0
+     }
+    },
+    "gamesByLevel": {
+     "18+ 3.5": {
+      "W": 0,
+      "L": 1,
+      "gamesWon": 2,
+      "gamesLost": 12
+     }
+    }
+   }
+  },
+  "Derrick Mueller": {
+   "source": "bagelbreadstick.com/players/267654; trackmyrating.com/players/2019924174 + WA 3.0 rankings",
+   "dynamicEstimate": 3.07,
+   "matches": [
+    {
+     "date": "2026-06-26",
+     "level": "40+ 6.0 mixed (inferred)",
+     "format": "mixed doubles",
+     "partner": "Alison Young",
+     "opponents": [
+      "Maya Arias",
+      "Kyuho Lee"
+     ],
+     "score": "6-3, 6-2",
+     "result": "W",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-07-11",
+     "level": "40+ 6.0 mixed",
+     "format": "mixed doubles",
+     "partner": "Alison Young",
+     "opponents": [
+      "Lisa Williamson",
+      "Scott Sherman"
+     ],
+     "score": "6-0, 6-1",
+     "result": "W",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-08-01",
+     "level": "40+ 6.0 mixed",
+     "format": "mixed doubles",
+     "partner": "Alison Young",
+     "opponents": [
+      "Xin Cheng",
+      "XIAOOU ZHUANG"
+     ],
+     "score": "3-6, 4-6",
+     "result": "L",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-09-19",
+     "level": "18+ 6.0 mixed (inferred)",
+     "format": "mixed doubles",
+     "partner": "Alison Young",
+     "opponents": [
+      "Ning Zhang",
+      "Ziang Zhao"
+     ],
+     "score": "6-4, 6-1",
+     "result": "W",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-10-11",
+     "level": "18+ 6.0 mixed",
+     "format": "mixed doubles",
+     "partner": "Alison Young",
+     "opponents": [
+      "Lia Morrison",
+      "Li Xia"
+     ],
+     "score": "6-2, 6-2",
+     "result": "W",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-11-08",
+     "level": "18+ 6.0 mixed",
+     "format": "mixed doubles",
+     "partner": "Alison Young",
+     "opponents": [
+      "Teanen Chen",
+      "David Luu-Van"
+     ],
+     "score": "1-6, 2-6",
+     "result": "L",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    }
+   ],
+   "notes": "Bothell. Bagel: 2026 season 2-1, 2027 season 2-1 (fall-2026 matches count to 2027 season). TrackMyRating shows 10 matches 4W-6L seasons 2025-2026: the 6 dated mixed above (4-2) plus 4 undated/unlisted in fetched text (singles 0-1; mixed with Tanya Rizzo 0-2; 1 with Harsh Aseeja 0-1) - dates/opponents/scores unavailable, excluded from matches[] so summary understates losses. Published rating conflict: 3.5S year-end 2025 (self-rated) vs current 3.0 listing; WA 3.0 dynamic estimate 3.07. No same-gender doubles/singles dated in window. Opponent dynamics unavailable.",
+   "summary": {
+    "total": {
+     "W": 4,
+     "L": 2
+    },
+    "singles": {
+     "W": 0,
+     "L": 0
+    },
+    "doubles": {
+     "W": 0,
+     "L": 0
+    },
+    "mixedDoubles": {
+     "W": 4,
+     "L": 2
+    },
+    "byCalendarYear": {
+     "2026": {
+      "W": 4,
+      "L": 2
+     },
+     "2027": {
+      "W": 0,
+      "L": 0
+     }
+    },
+    "gamesByLevel": {
+     "40+ 6.0 mixed (inferred)": {
+      "W": 1,
+      "L": 0,
+      "gamesWon": 12,
+      "gamesLost": 5
+     },
+     "40+ 6.0 mixed": {
+      "W": 1,
+      "L": 1,
+      "gamesWon": 19,
+      "gamesLost": 13
+     },
+     "18+ 6.0 mixed (inferred)": {
+      "W": 1,
+      "L": 0,
+      "gamesWon": 12,
+      "gamesLost": 5
+     },
+     "18+ 6.0 mixed": {
+      "W": 1,
+      "L": 1,
+      "gamesWon": 15,
+      "gamesLost": 16
+     }
+    }
+   }
+  },
+  "Heng Liu": {
+   "source": "bagelbreadstick.com/players/234266; trackmyrating.com/players/2010592493",
+   "dynamicEstimate": 3.35,
+   "matches": [
+    {
+     "date": "2026-09-13",
+     "level": "55+ 7.0",
+     "format": "doubles",
+     "partner": "Brian Rayfield",
+     "opponents": [
+      "Jeff Feinstein",
+      "Bruce Addison"
+     ],
+     "score": "7-5, 6-3",
+     "result": "W",
+     "playerDynamic": 3.48,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-09-19",
+     "level": "55+ 7.0",
+     "format": "doubles",
+     "partner": "Steve Lang",
+     "opponents": [
+      "Ra'Id Khalil",
+      "James Milton Smith"
+     ],
+     "score": "5-7, 0-6",
+     "result": "L",
+     "playerDynamic": 3.16,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-09-27",
+     "level": "55+ 7.0",
+     "format": "doubles",
+     "partner": "Robert Coe",
+     "opponents": [
+      "William Cohon",
+      "Brian Nelson"
+     ],
+     "score": "6-0, 6-4",
+     "result": "W",
+     "playerDynamic": 3.82,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-10-11",
+     "level": "55+ 7.0",
+     "format": "doubles",
+     "partner": "Steve Lang",
+     "opponents": [
+      "Henry Anderson",
+      "Rich Schlachter"
+     ],
+     "score": "6-3, 7-6",
+     "result": "W",
+     "playerDynamic": 3.32,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-11-15",
+     "level": "55+ 7.0",
+     "format": "doubles",
+     "partner": "Robert Coe",
+     "opponents": [
+      "Barry Strand",
+      "Thomas Hei"
+     ],
+     "score": "5-7, 3-6",
+     "result": "L",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-11-21",
+     "level": "55+ 7.0",
+     "format": "doubles",
+     "partner": "Ken Faith",
+     "opponents": [
+      "Christopher McReynolds",
+      "Mark Pavlovic"
+     ],
+     "score": "6-0, 1-1",
+     "result": "W",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    }
+   ],
+   "notes": "Published 3.5, Bellevue. All 6 are fall-2026 = 2027 season 4-2 (RBW-Coe 55+ 7.0); bagel also lists 2026 season 3-2, whose matches fall before Sep 2026 / largely pre-window (recent list shows Nov 9 2025 L, Oct 12 2025 W) - not enumerated. playerDynamic = TrackMyRating 'played like' match rating (estimate) where available; Nov matches not yet in its engine. Dynamic estimate ~3.35 (was 3.35 in a 2026 opponent listing; TLS 2021 3.33). Nov 21 score incomplete/timed as reported. Opponent dynamics unavailable.",
+   "summary": {
+    "total": {
+     "W": 4,
+     "L": 2
+    },
+    "singles": {
+     "W": 0,
+     "L": 0
+    },
+    "doubles": {
+     "W": 4,
+     "L": 2
+    },
+    "mixedDoubles": {
+     "W": 0,
+     "L": 0
+    },
+    "byCalendarYear": {
+     "2026": {
+      "W": 4,
+      "L": 2
+     },
+     "2027": {
+      "W": 0,
+      "L": 0
+     }
+    },
+    "gamesByLevel": {
+     "55+ 7.0": {
+      "W": 4,
+      "L": 2,
+      "gamesWon": 58,
+      "gamesLost": 48
+     }
+    }
+   }
+  },
+  "Ravendar Lal": {
+   "source": "bagelbreadstick.com/players/231347; trackmyrating.com/players/2017216091",
+   "dynamicEstimate": 2.6,
+   "matches": [
+    {
+     "date": "2026-03-28",
+     "level": "18+ 3.0",
+     "format": "doubles",
+     "partner": "Naveed Aziz",
+     "opponents": [
+      "Yupei Yang",
+      "Xin Huang"
+     ],
+     "score": "5-7, 4-5",
+     "result": "L",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-03-29",
+     "level": "18+ 3.0",
+     "format": "doubles",
+     "partner": "Jatin Dua",
+     "opponents": [
+      "Simon Swifter",
+      "Michael Kastler"
+     ],
+     "score": "3-6, 4-6",
+     "result": "L",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-04-26",
+     "level": "18+ 3.0",
+     "format": "doubles",
+     "partner": "Sushinder Kumar",
+     "opponents": [
+      "Mridul Gogoi",
+      "Shu Shen"
+     ],
+     "score": "5-7, 1-6",
+     "result": "L",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-05-31",
+     "level": "18+ 3.0",
+     "format": "doubles",
+     "partner": "Abhijeet Srivastava",
+     "opponents": [
+      "Sujit Mohanty",
+      "xavier Espot Palacio"
+     ],
+     "score": "5-7, 6-3, 0-1",
+     "result": "L",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-06-05",
+     "level": "18+ 3.0",
+     "format": "singles",
+     "partner": null,
+     "opponents": [
+      "William Bunker"
+     ],
+     "score": "0-6, 1-6",
+     "result": "L",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    },
+    {
+     "date": "2026-06-06",
+     "level": "18+ 3.0",
+     "format": "doubles",
+     "partner": "Anirban Sengupta",
+     "opponents": [
+      "James Thompson",
+      "Terrance Creighton"
+     ],
+     "score": "7-5, 6-0",
+     "result": "W",
+     "playerDynamic": null,
+     "opponentDynamic": null
+    }
+   ],
+   "notes": "Published 3.0, Bellevue; RTC-Ball Boyz-Lal 18+ 3.0, 2026 season 1-5, no fall-2026/2027-season matches found. Dynamic estimate ~2.60 (TrackMyRating classified average 2.599; historical 'was' 2.53-2.63). Career: 64 matches, singles 14-21, doubles 7-19, mixed 1-2. Mar 28 score timed/incomplete as reported. Opponent dynamics unavailable.",
+   "summary": {
+    "total": {
+     "W": 1,
+     "L": 5
+    },
+    "singles": {
+     "W": 0,
+     "L": 1
+    },
+    "doubles": {
+     "W": 1,
+     "L": 4
+    },
+    "mixedDoubles": {
+     "W": 0,
+     "L": 0
+    },
+    "byCalendarYear": {
+     "2026": {
+      "W": 1,
+      "L": 5
+     },
+     "2027": {
+      "W": 0,
+      "L": 0
+     }
+    },
+    "gamesByLevel": {
+     "18+ 3.0": {
+      "W": 1,
+      "L": 5,
+      "gamesWon": 47,
+      "gamesLost": 65
+     }
+    }
+   }
+  },
+  "Samarth Das": {
+   "source": "trackmyrating.com/players/2010246323; bagelbreadstick.com/players/586455",
+   "dynamicEstimate": null,
+   "matches": [],
+   "notes": "3.5S year-end 2026 (self-rated), Bellevue, on BTA-Hitmen-Aziz 2027 40+ 3.5 roster but no match results yet. Historical: 24 matches 12W-12L seasons 2013-2017 (Memphis), no matches after 2017; historical average dynamic 3.501 - stale, not a current estimate, hence dynamicEstimate null.",
+   "summary": {
+    "total": {
+     "W": 0,
+     "L": 0
+    },
+    "singles": {
+     "W": 0,
+     "L": 0
+    },
+    "doubles": {
+     "W": 0,
+     "L": 0
+    },
+    "mixedDoubles": {
+     "W": 0,
+     "L": 0
+    },
+    "byCalendarYear": {
+     "2026": {
+      "W": 0,
+      "L": 0
+     },
+     "2027": {
+      "W": 0,
+      "L": 0
+     }
+    },
+    "gamesByLevel": {}
+   }
+  },
+  "Raman": {
+   "source": "web search (trackmyrating/bagelbreadstick/tennislink) + local dashboard files",
+   "dynamicEstimate": null,
+   "matches": [],
+   "notes": "UNIDENTIFIED: surname unknown, not on Hitmen roster/thread per local files (Jan 1 2027 practice 8th player, reached separately). No Seattle/PNW 3.0-3.5 USTA player uniquely matching 'Raman' found; candidates found were out-of-area (e.g. Raman Batish, Leesburg VA 3.5; Pradeep Raman, Bellevue 4.5S historical) and cannot be assumed. Needs surname to research.",
+   "summary": {
+    "total": {
+     "W": 0,
+     "L": 0
+    },
+    "singles": {
+     "W": 0,
+     "L": 0
+    },
+    "doubles": {
+     "W": 0,
+     "L": 0
+    },
+    "mixedDoubles": {
+     "W": 0,
+     "L": 0
+    },
+    "byCalendarYear": {
+     "2026": {
+      "W": 0,
+      "L": 0
+     },
+     "2027": {
+      "W": 0,
+      "L": 0
+     }
+    },
+    "gamesByLevel": {}
+   }
+  }
+ }
+}

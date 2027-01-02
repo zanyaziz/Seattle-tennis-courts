@@ -229,8 +229,7 @@ histMatches.forEach(m=>{const{gA,gB}=parseScore(m.score);
  // history score stored winner-first if result W else loser-first convention: score as recorded from player perspective when scoreFor present
  let gw,gl;
  if(m.gamesWon!=null){gw=m.gamesWon;gl=m.gamesLost;}
- else if(m.result==='W'){gw=Math.max(gA,gB);gl=Math.min(gA,gB);}
- else{gw=Math.min(gA,gB);gl=Math.max(gA,gB);}
+ else{gw=gA;gl=gB;} // history scores normalized to player perspective
  addGames(m.level||'USTA',gw,gl);});
 const statRow=(label,a)=>`<tr><td><b>${label}</b></td><td>${a.sW}–${a.sL}</td><td>${a.dW}–${a.dL}</td><td>${a.sW+a.dW}–${a.sL+a.dL}</td></tr>`;
 el.innerHTML=`
