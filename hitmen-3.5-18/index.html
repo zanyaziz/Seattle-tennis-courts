@@ -107,7 +107,7 @@ rb.disabled=true;rb.textContent='Refresh requested — try again in 10 min';};
 const $=c=>'$'+(c/100).toFixed(2);let D=null,tab='home',mode='ladder';
 Promise.all([fetch('data.json?t='+Date.now()).then(r=>r.json()),
 fetch('availability.json?t='+Date.now()).then(r=>r.json()).catch(()=>null),
-fetch('players-history.json?t='+Date.now()).then(r=>r.json()).catch(()=>null),
+fetch('players-history.json.gz.b64?t='+Date.now()).then(async r=>{if(!r.ok)throw 0;const b=Uint8Array.from(atob((await r.text()).trim()),c=>c.charCodeAt(0));const ds=new DecompressionStream('gzip');return new Response(new Blob([b]).stream().pipeThrough(ds)).json();}).catch(()=>fetch('players-history.json?t='+Date.now()).then(r=>r.json()).catch(()=>null)),
 fetch('opponents.json?t='+Date.now()).then(r=>r.json()).catch(()=>null)])
 .then(([d,av,hist,opp])=>{D=d;D.availability=av;D.history=hist;D.opponents=opp;initPlayerFromUrl();render();
 document.getElementById('foot').textContent='Updated '+new Date(d.updatedAt).toLocaleString()+' · Venmo '+d.status.venmoHandle;});
