@@ -1,6 +1,6 @@
 {
  "season": "2027 Adult 40 & Over 3.5 Men",
- "note": "Season not started \u2014 all teams 0\u20130. Opponent rosters/stats loading.",
+ "note": "Season not started \u2014 all teams 0\u20130.",
  "teams": [
   {
    "id": "fc",
@@ -9,7 +9,60 @@
    "captain": "Richard Mar",
    "coCaptain": null,
    "facility": "Forest Crest",
-   "roster": [],
+   "roster": [
+    {
+     "name": "Richard Mar",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Brian Johnson",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Rakesh Mallela",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Ben Smith",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Abraham Lee",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Ted Krammer",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Roan Blacker",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Honghue Hsu",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Danny Severns",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Ian Bucklin",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Calvin Vu",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Miguel Beltran",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Daniel Rutter",
+     "ntrp": "3.5"
+    }
+   ],
    "wins": 0,
    "losses": 0,
    "courtsWon": 0,
@@ -26,7 +79,64 @@
    "captain": "Robert Box",
    "coCaptain": "Dimitris Voutsas",
    "facility": "Eastside Tennis Center",
-   "roster": [],
+   "roster": [
+    {
+     "name": "Carlos Apacible",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Jing Jing Long",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Ryan Duffy",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Kurt Schulz",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Diego Puente",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "William Qian",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Matthew Levering",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Dimitris Voutsas",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Matthew Zlateff",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Alexander Moshchuk",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Tian Li",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Jason Franklin",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "David Halgren",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Vinnie Flynt",
+     "ntrp": "3.5"
+    }
+   ],
    "wins": 0,
    "losses": 0,
    "courtsWon": 0,
@@ -43,7 +153,60 @@
    "captain": "Eugene Guber",
    "coCaptain": "Matt Topping",
    "facility": "Boeing Employees Tennis Club",
-   "roster": [],
+   "roster": [
+    {
+     "name": "Eugene Guber",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Matt Topping",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Mathew Sharp",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Mart Salvino",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Blake Pedersen",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Arthur Nakata",
+     "ntrp": "3.0"
+    },
+    {
+     "name": "Andrew Szalay",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Nhon Nguyen",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Kenji Yoshino",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Aron Choi",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Scott Leonardson",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Tony Shaheen",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Chuong Do",
+     "ntrp": "3.5"
+    }
+   ],
    "wins": 0,
    "losses": 0,
    "courtsWon": 0,
@@ -127,7 +290,68 @@
    "captain": "Michael Ensing",
    "coCaptain": "Pat Nevin",
    "facility": "Central Park",
-   "roster": [],
+   "roster": [
+    {
+     "name": "Thomas Werner",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Michael Ensing",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Thomas Lynch",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Pat Nevin",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Kristen Grobstok",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Craig Neal",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Joe Morrow",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Eric Baird",
+     "ntrp": "3.0"
+    },
+    {
+     "name": "John Pope",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Farhad Ghassemi",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Michael Hull",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Walt Paulson",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Vaibhav Bora",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Oliver Graves",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Bill Skilton",
+     "ntrp": "3.5"
+    }
+   ],
    "wins": 0,
    "losses": 0,
    "courtsWon": 0,
@@ -144,7 +368,60 @@
    "captain": "Jeff Au-Yeung",
    "coCaptain": null,
    "facility": "Tennis Center Sand Point",
-   "roster": [],
+   "roster": [
+    {
+     "name": "Erik Fraker",
+     "ntrp": "3.0"
+    },
+    {
+     "name": "Shumit Vatsal",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Mark Knoll",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Larry Nguyen",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Jeff Au-Yeung",
+     "ntrp": "3.0"
+    },
+    {
+     "name": "Gabe Licka",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Scott Curtis",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Joshua Lee",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Ryan Hardie",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Steven Ehrlich",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Brian Kelly",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Mike Mullen",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Isidoro Salvatori",
+     "ntrp": "3.5"
+    }
+   ],
    "wins": 0,
    "losses": 0,
    "courtsWon": 0,
@@ -161,7 +438,60 @@
    "captain": "Amit Wadhwa",
    "coCaptain": "Vishwanath Nayak",
    "facility": "Pine Lake",
-   "roster": [],
+   "roster": [
+    {
+     "name": "Sudhir Raman",
+     "ntrp": "3.0"
+    },
+    {
+     "name": "Denvere Yon",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Sherman Tang",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Vishwanath Nayak",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Gary Zhao",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Phani Meduri",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Deepak Khullar",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Sanchit Agarwal",
+     "ntrp": "3.0"
+    },
+    {
+     "name": "Amit Wadhwa",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Ujwal Paidipathi",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Nik Garkusha",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Sunil Tahilramani",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "David Zhu",
+     "ntrp": "3.5"
+    }
+   ],
    "wins": 0,
    "losses": 0,
    "courtsWon": 0,
@@ -178,7 +508,72 @@
    "captain": "Ian Brown",
    "coCaptain": "Patrick Brem",
    "facility": "Seattle Tennis Club",
-   "roster": [],
+   "roster": [
+    {
+     "name": "Ian Brown",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Chris Jones",
+     "ntrp": "3.0"
+    },
+    {
+     "name": "James Romano",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Patrick Brem",
+     "ntrp": "3.0"
+    },
+    {
+     "name": "John Tippett",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Patrick Donovan",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Rob Hendry",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Grahm Satterwhite",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Matt Champagne",
+     "ntrp": "3.0"
+    },
+    {
+     "name": "James Schneider",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Jeremy Blanchfield",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Bryan Syrdal",
+     "ntrp": "3.0"
+    },
+    {
+     "name": "Tyler Johnson",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Christopher McReynolds",
+     "ntrp": "3.0"
+    },
+    {
+     "name": "Karl Crabs",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Christopher Poppy",
+     "ntrp": "3.5"
+    }
+   ],
    "wins": 0,
    "losses": 0,
    "courtsWon": 0,
@@ -195,7 +590,64 @@
    "captain": "Steve Mattox",
    "coCaptain": "Per Noren",
    "facility": "Mercer Island",
-   "roster": [],
+   "roster": [
+    {
+     "name": "Steve Mattox",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Christian Schiller",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Dean Wilson",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Raymond Attisha",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Shawn Preston",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Steven DeGracia",
+     "ntrp": "3.0"
+    },
+    {
+     "name": "Bernard Hensey",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Zach Zaborowski",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Bo Ford",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Kevin Peck",
+     "ntrp": "3.0"
+    },
+    {
+     "name": "Cameron Hykes",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Sanjiv Parikh",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Per Noren",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Christopher Martin",
+     "ntrp": "3.5"
+    }
+   ],
    "wins": 0,
    "losses": 0,
    "courtsWon": 0,
@@ -212,7 +664,60 @@
    "captain": "Houman Farokhzad",
    "coCaptain": "David Sandwith",
    "facility": "Bellevue Club",
-   "roster": [],
+   "roster": [
+    {
+     "name": "Houman Farokhzad",
+     "ntrp": "3.0"
+    },
+    {
+     "name": "Ju Zhao",
+     "ntrp": "3.0"
+    },
+    {
+     "name": "Tamer Ozkaraoglu",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "David Mann",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Eric Lam",
+     "ntrp": "3.0"
+    },
+    {
+     "name": "David Sandwith",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Dean Braun",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Yang Chen",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Michael Brush",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Nicholas Palumbo",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Michael Wang",
+     "ntrp": "3.0"
+    },
+    {
+     "name": "Rahul Mandiga",
+     "ntrp": "3.0"
+    },
+    {
+     "name": "Shan Park",
+     "ntrp": "3.0"
+    }
+   ],
    "wins": 0,
    "losses": 0,
    "courtsWon": 0,
@@ -229,7 +734,52 @@
    "captain": "Chris Moore",
    "coCaptain": null,
    "facility": "Amy Yee Tennis Center",
-   "roster": [],
+   "roster": [
+    {
+     "name": "Chris Moore",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Jason Smith",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Chaz Pangelinan",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Brian Rayfield",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "David King",
+     "ntrp": "3.0"
+    },
+    {
+     "name": "Hardik Dalal",
+     "ntrp": "3.0"
+    },
+    {
+     "name": "Jaskaran Singh",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Nick Cilluffo",
+     "ntrp": "3.0"
+    },
+    {
+     "name": "Timothy Kniffin",
+     "ntrp": "3.5"
+    },
+    {
+     "name": "Mohamed Azdamou",
+     "ntrp": "3.0"
+    },
+    {
+     "name": "Jeffrey Lee",
+     "ntrp": "3.0"
+    }
+   ],
    "wins": 0,
    "losses": 0,
    "courtsWon": 0,
