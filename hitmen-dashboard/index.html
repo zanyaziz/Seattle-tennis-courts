@@ -58,12 +58,23 @@ table.stats tr.subrow td:first-child{padding-left:22px}
 table.stats tr.subrow td b{font-weight:600}
 @media(max-width:480px){table.stats tr.subrow td{font-size:11px}table.stats tr.subrow td:first-child{padding-left:16px}}
 details.hist summary{cursor:pointer;font-weight:700;padding:6px 0}
-table.ps{table-layout:fixed;font-size:14px}table.ps th,table.ps td{padding:9px 3px;vertical-align:top}
-table.ps .c-player{width:auto;min-width:0;overflow-wrap:break-word}
-table.ps .c-usta{width:62px;white-space:nowrap;text-align:center}
-table.ps .c-sd{width:86px;white-space:nowrap;text-align:center}
-table.ps .c-team{width:52px;white-space:nowrap;text-align:center}
-@media(max-width:480px){table.ps{font-size:13px}table.ps th{font-size:10px;letter-spacing:0}table.ps .c-sd{width:78px}table.ps .small{font-size:12px}}
+table.ps{table-layout:fixed;font-size:14px;font-variant-numeric:tabular-nums}
+table.ps th,table.ps td{padding:9px 2px;vertical-align:top}
+table.ps th{white-space:nowrap;text-align:center}
+table.ps th.c-player{text-align:left}
+table.ps td.c-num{white-space:nowrap;text-align:center}
+table.ps td.c-usta{font-weight:800}
+table.ps tbody tr:nth-child(even) td{background:#f6f7f4}
+table.ps .c-player{width:auto;min-width:0;overflow-wrap:break-word;padding-left:4px}
+table.ps .c-usta{width:56px}table.ps .c-s{width:48px}table.ps .c-d{width:52px}
+table.ps .c-mx{width:48px}table.ps .c-team{width:44px}
+.pscard{padding:14px 12px}
+@media(max-width:480px){.pscard{padding:12px 8px}table.ps{font-size:13px}
+table.ps th{font-size:11px;letter-spacing:0;padding:7px 1px}
+table.ps td{padding:8px 1px}table.ps td.c-player{padding-left:3px}
+table.ps .c-usta{width:52px}table.ps .c-s{width:41px}table.ps .c-d{width:45px}
+table.ps .c-mx{width:41px}table.ps .c-team{width:39px}
+table.ps .small{font-size:11.5px}}
 .scrollx{overflow-x:auto}
 .win{color:#3d7a00;font-weight:800}.loss{color:var(--red);font-weight:800}
 </style></head><body>
@@ -182,17 +193,19 @@ const rows=names.map(name=>{const hist=histPlayers[name]||null;const ms=(hist&&h
   ustaW:hist&&hist.official?hist.official.wins:ms.filter(m=>m.result==='W').length,
   ustaL:hist&&hist.official?hist.official.losses:ms.filter(m=>m.result==='L').length,
   hasUsta:!!(hist&&(hist.official||ms.length)),
-  sW:cnt('singles','W'),sL:cnt('singles','L'),dW:cnt('doubles','W'),dL:cnt('doubles','L'),
+  sW:cnt('singles','W'),sL:cnt('singles','L'),dW:cnt('doubles','W'),dL:cnt('doubles','L'),mxW:cnt('mixed','W'),mxL:cnt('mixed','L'),
   team:st[name]||{wins:0,losses:0},incoming:INCOMING.includes(name)};})
  .sort((a,b)=>((b.dynNum??-1)-(a.dynNum??-1))||a.name.localeCompare(b.name));
 el.innerHTML=`<div class="expl"><b>Player Stats</b> — sorted by dynamic rating estimate (highest first; players without an estimate last). Tap a name for full detail stats. USTA W–L is all-time official TennisLink; Team W–L is Hitmen practice + team USTA results.</div>
-<div class="card"><table class="ps"><colgroup><col class="c-player"><col class="c-usta"><col class="c-sd"><col class="c-team"></colgroup>
-<tr><th class="c-player">Player</th><th class="c-usta">USTA W–L</th><th class="c-sd">Singles / Doubles</th><th class="c-team">Team</th></tr>
+<div class="card pscard"><table class="ps"><colgroup><col class="c-player"><col class="c-usta"><col class="c-s"><col class="c-d"><col class="c-mx"><col class="c-team"></colgroup>
+<thead><tr><th class="c-player">Player</th><th class="c-usta" title="All-time USTA W–L">USTA</th><th class="c-s" title="Singles W–L">S</th><th class="c-d" title="Doubles W–L">D</th><th class="c-mx" title="Mixed doubles W–L">Mx</th><th class="c-team" title="Team W–L">Team</th></tr></thead><tbody>
 ${rows.map(p=>`<tr><td class="c-player">${plink(p.name,DISPLAY[p.name])}${p.incoming?' <span class="badge owe">joining soon</span>':''}<br><span class="small">${p.rating?'NTRP '+p.rating+' · ':''}${p.dyn!=null?'Dyn est. '+p.dyn:'Dyn est. —'}</span></td>
-<td class="c-usta">${p.hasUsta?p.ustaW+'–'+p.ustaL:'—'}</td>
-<td class="c-sd">${p.hasUsta?p.sW+'–'+p.sL+' / '+p.dW+'–'+p.dL:'—'}</td>
-<td class="c-team">${p.team.wins}–${p.team.losses}</td></tr>`).join('')}
-</table><p class="small">Mixed doubles count in USTA W–L total but are not in Singles / Doubles. Dynamic ratings are third-party estimates, not official USTA. Raman: surname unknown, USTA history unavailable. Zohair Mokarim: joining soon (not yet on team); USTA history shown is his official TennisLink record.</p></div>`;}
+<td class="c-num c-usta">${p.hasUsta?p.ustaW+'–'+p.ustaL:'—'}</td>
+<td class="c-num">${p.hasUsta?p.sW+'–'+p.sL:'—'}</td>
+<td class="c-num">${p.hasUsta?p.dW+'–'+p.dL:'—'}</td>
+<td class="c-num">${p.hasUsta?p.mxW+'–'+p.mxL:'—'}</td>
+<td class="c-num">${p.team.wins}–${p.team.losses}</td></tr>`).join('')}
+</tbody></table><p class="small">All W–L. USTA = all-time total (S singles + D doubles + Mx mixed). Dynamic ratings are third-party estimates, not official USTA. Raman: surname unknown, USTA history unavailable. Zohair Mokarim: joining soon (not yet on team); USTA history shown is his official TennisLink record.</p></div>`;}
 else if(tab==='lad'){const{st,results}=computeStats();
 let rows;
 if(mode==='ladder'){rows=ladderOrder(results).map(n=>st[n]);}
