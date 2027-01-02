@@ -102,7 +102,9 @@ fetch('availability.json?t='+Date.now()).then(r=>r.json()).catch(()=>null),
 fetch('players-history.json?t='+Date.now()).then(r=>r.json()).catch(()=>null)])
 .then(([d,av,hist])=>{D=d;D.availability=av;D.history=hist;initPlayerFromUrl();render();
 document.getElementById('foot').textContent='Updated '+new Date(d.updatedAt).toLocaleString()+' · Venmo '+d.status.venmoHandle;});
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;playerView=null;history.pushState({},'',location.pathname);
+const TAB_SLUGS={home:'home',exp:'expenses',lad:'ladder',ps:'player-stats',av:'availability'};
+const TAB_BY_SLUG={'home':'home','expenses':'exp','exp':'exp','ladder':'lad','lad':'lad','player-stats':'ps','playerstats':'ps','stats':'ps','ps':'ps','availability':'av','av':'av'};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;playerView=null;history.pushState({},'','?tab='+TAB_SLUGS[tab]);
 document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));render();});
 
 let playerView=null,playerReturn='lad';
@@ -149,16 +151,18 @@ function ladderOrder(results){let order=[...SEED];
   if(wi>li){order[wi]=l;order[li]=w;}});
  return order;}
 function initPlayerFromUrl(){const q=new URLSearchParams(location.search);
+ const t=TAB_BY_SLUG[(q.get('tab')||'').toLowerCase()];
+ if(t){tab=t;playerReturn=t;}
  let name=q.get('player');
  if(!name){const raw=decodeURIComponent(location.search.slice(1)).replace(/\+/g,' ').trim();
    if(raw&&!raw.includes('='))name=raw;}
  if(name){const target=slug(name);
    const found=allPlayers().find(n=>slug(n)===target);
-   if(found){playerView=found;tab='player';}}}
+   if(found){playerView=found;tab='player';if(!t)playerReturn='ps';}}}
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-player]');
  if(a){e.preventDefault();playerView=a.dataset.player;if(tab!=='player')playerReturn=tab;tab='player';
   history.pushState({},'', '?player='+slug(playerView));render();window.scrollTo(0,0);}});
-window.addEventListener('popstate',()=>{playerView=null;tab='lad';initPlayerFromUrl();render();});
+window.addEventListener('popstate',()=>{playerView=null;tab='home';initPlayerFromUrl();render();});
 
 function render(){if(!D)return;const el=document.getElementById('app');
 document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===tab||(tab==='player'&&x.dataset.t===playerReturn)));
@@ -345,6 +349,6 @@ ${hist?`<p class="small">Source: official USTA TennisLink individual player reco
 </div>`;
 const back=document.getElementById('backLad');
 back.textContent='← '+(playerReturn==='ps'?'Player Stats':playerReturn==='home'?'Home':playerReturn==='av'?'Availability':'Ladder');
-back.onclick=e=>{e.preventDefault();playerView=null;tab=playerReturn;history.pushState({},'',location.pathname);render();};}
+back.onclick=e=>{e.preventDefault();playerView=null;tab=playerReturn;history.pushState({},'','?tab='+TAB_SLUGS[tab]);render();};}
 
 </script></body></html>
