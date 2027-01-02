@@ -125,9 +125,9 @@ const plink=(n,label)=>`<a class="plink" href="?player=${slug(n)}" data-player="
 // players-history.json auto-populates their stats/detail page;
 // new history players not listed here are appended automatically.
 const ROSTER=['Aafiq Akram','Amit Mahajan','Corey Klein','Derrick Mueller','Fang Li','Heng Liu','Lik Wong','Naveed Aziz','Raman','Ravendar Lal','Rich Gacer','Samarth Das','Uchenna Nwanyanwu','Zain Aziz'];
-const INCOMING=['Zohair Mokarim']; // joining soon; official history imported
+const INCOMING=['Zohair Mokarim','Vinay Deshpande']; // joining soon; official history imported
 const DISPLAY={'Lik Wong':'Lik Wong (Alex)'};
-const NTRP_FALLBACK={'Derrick Mueller':'3.5','Zohair Mokarim':'3.5'};
+const NTRP_FALLBACK={'Derrick Mueller':'3.5','Zohair Mokarim':'3.5','Vinay Deshpande':'3.5'};
 const TEAM_SEASON='2027'; // Player Stats season column (18+ page: 2026)
 const TEAM_RECORD={}; // per-page team W-L override (18+ 2026 Hitmen)
 const DID_NOT_PLAY=[];
@@ -247,7 +247,7 @@ ${rows.map(p=>`<tr><td class="c-player">${plink(p.name,DISPLAY[p.name])}${p.inco
 <td class="c-num">${p.hasUsta?p.dW+'–'+p.dL:'—'}</td>
 <td class="c-num">${p.hasUsta?p.mxW+'–'+p.mxL:'—'}</td>
 <td class="c-num">${p.team.wins}–${p.team.losses}</td></tr>`).join('')}
-</tbody></table><p class="small">All W–L. USTA = all-time total (Singles + Doubles + Mixed). Dynamic ratings are third-party estimates, not official USTA. Raman: surname unknown, USTA history unavailable. Zohair Mokarim: joining soon (not yet on team); USTA history shown is his official TennisLink record.</p></div>`;}
+</tbody></table><p class="small">All W–L. USTA = all-time total (Singles + Doubles + Mixed). Dynamic ratings are third-party estimates, not official USTA. Raman: surname unknown, USTA history unavailable. Zohair Mokarim and Vinay Deshpande: joining soon (not yet on team); USTA history shown is their official TennisLink record.</p></div>`;}
 else if(tab==='lad'){const{st,results}=computeStats();
 let rows;
 if(mode==='ladder'){rows=ladderOrder(results).map(n=>st[n]);}
