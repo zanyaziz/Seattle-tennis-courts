@@ -52,6 +52,11 @@ table.mini{font-size:13px}table.mini td,table.mini th{padding:6px 4px;white-spac
 table.stats{table-layout:fixed;font-size:13px}table.stats th,table.stats td{padding:7px 3px;white-space:nowrap;text-align:center}
 table.stats th:first-child,table.stats td:first-child{text-align:left;white-space:normal;overflow-wrap:break-word;width:34%}
 @media(max-width:480px){table.stats{font-size:12px}table.stats th{font-size:10px}}
+table.stats tr.yearrow td{background:rgba(0,0,0,.04)}
+table.stats tr.subrow td{color:#666;font-size:12px;padding-top:4px;padding-bottom:4px}
+table.stats tr.subrow td:first-child{padding-left:22px}
+table.stats tr.subrow td b{font-weight:600}
+@media(max-width:480px){table.stats tr.subrow td{font-size:11px}table.stats tr.subrow td:first-child{padding-left:16px}}
 details.hist summary{cursor:pointer;font-weight:700;padding:6px 0}
 .scrollx{overflow-x:auto}
 .win{color:#3d7a00;font-weight:800}.loss{color:var(--red);font-weight:800}
@@ -226,11 +231,18 @@ const myResults=results.filter(r=>[...r.teamA,...r.teamB].map(canon).includes(na
 const histMatches=(hist&&hist.matches)||[];
 function agg(list){const a={sW:0,sL:0,dW:0,dL:0,mW:0,mL:0};list.forEach(m=>{const w=m.result==='W';
  if(m.format==='singles')w?a.sW++:a.sL++;else if(m.format==='mixed')w?a.mW++:a.mL++;else w?a.dW++:a.dL++;});return a;}
-const teamAgg=myResults.map(r=>({format:r.format,result:((r.winner==='A'?r.teamA:r.teamB).map(canon).includes(name)?'W':'L'),date:r.date,leagueYear:+r.date.slice(0,4)}));
-const ustaAgg=agg(histMatches), pracAgg=agg(teamAgg);
+const teamAgg=myResults.map(r=>({format:r.format,result:((r.winner==='A'?r.teamA:r.teamB).map(canon).includes(name)?'W':'L'),date:r.date,leagueYear:+r.date.slice(0,4),source:r.source||'practice'}));
+const ustaTeamAgg=teamAgg.filter(m=>m.source==='usta');
+const ustaAgg=agg([...histMatches,...ustaTeamAgg]), pracAgg=agg(teamAgg.filter(m=>m.source!=='usta'));
 const allAgg=agg([...teamAgg,...histMatches]);
-const years=[...new Set(histMatches.map(m=>m.leagueYear||+(m.date||'0').slice(0,4)).filter(Boolean))].sort((a,b)=>b-a);
-const statRow=(label,a)=>`<tr><td><b>${label}</b></td><td>${a.sW}–${a.sL}</td><td>${a.dW}–${a.dL}</td><td>${a.mW}–${a.mL}</td><td><b>${a.sW+a.dW+a.mW}–${a.sL+a.dL+a.mL}</b></td></tr>`;
+const matchYear=m=>m.leagueYear||+(m.date||'0').slice(0,4);
+const years=[...new Set([...histMatches,...teamAgg].map(matchYear).filter(Boolean))].sort((a,b)=>b-a);
+const statRow=(label,a,cls='')=>`<tr${cls?' class="'+cls+'"':''}><td><b>${label}</b></td><td>${a.sW}–${a.sL}</td><td>${a.dW}–${a.dL}</td><td>${a.mW}–${a.mL}</td><td><b>${a.sW+a.dW+a.mW}–${a.sL+a.dL+a.mL}</b></td></tr>`;
+const yearRows=y=>{const uList=[...histMatches,...ustaTeamAgg].filter(m=>matchYear(m)===y);
+ const pList=teamAgg.filter(m=>m.source!=='usta'&&matchYear(m)===y);
+ return statRow(y,agg([...uList,...pList]),'yearrow')
+  +statRow('↳ USTA',agg(uList),'subrow')
+  +(pList.length?statRow('↳ Practice',agg(pList),'subrow'):'');};
 // games + sets by level (USTA history + practice separate)
 const byLevel={};
 function addLevel(level,score){const v=byLevel[level]=byLevel[level]||{gw:0,gl:0,sw:0,sl:0};
@@ -252,7 +264,7 @@ el.innerHTML=`
 <p class="small">${hist&&hist.dynamicEstimate?'Dynamic rating est. <b>'+hist.dynamicEstimate+'</b> (third-party estimate) · ':''}${hist&&hist.official?'USTA all-time (official TennisLink): <b>'+hist.official.wins+'–'+hist.official.losses+'</b> in '+hist.official.matches+' matches · ':''}Team practice W–L ${me.wins}–${me.losses} · Games ${me.gamesWon}–${me.gamesLost} · Pts ${me.points.toFixed(2)}</p>
 <table class="stats"><tr><th>Stats (league year)</th><th>Singles</th><th>Doubles</th><th>Mixed</th><th>Total</th></tr>
 ${statRow('USTA all-time',ustaAgg)}
-${years.map(y=>statRow(y,agg(histMatches.filter(m=>(m.leagueYear||+(m.date||'0').slice(0,4))===y)))).join('')}
+${years.map(yearRows).join('')}
 ${statRow('Team practice only',pracAgg)}
 ${statRow('All (USTA + practice)',allAgg)}</table>
 <h3>Games won–lost by level</h3>
