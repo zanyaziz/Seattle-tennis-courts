@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-02T04:52:13.806940+00:00",
+ "updatedAt": "2027-01-02T05:22:03.518697+00:00",
  "source": "Official USTA TennisLink Stats & Standings individual player records (pulled 2027-01-01)",
  "note": "Match rows are official TennisLink league records; scores normalized to player perspective. Dynamic ratings, where shown, are third-party estimates (TrackMyRating/BagelBreadstick/TennisBump), not official USTA. Mixed doubles counted separately from doubles. Sets table counts a deciding 1-0 match tiebreak as a set won/lost.",
  "players": {
@@ -14745,6 +14745,1083 @@
      "score": "6-4, 6-4",
      "scoreRaw": "6-4,6-4",
      "result": "W",
+     "source": "TennisLink official"
+    }
+   ]
+  },
+  "Zohair Mokarim": {
+   "dynamicEstimate": null,
+   "source": "TennisLink official record (pulled 2027-01-01); joining soon, not yet on team",
+   "official": {
+    "matches": 67,
+    "wins": 48,
+    "losses": 19
+   },
+   "coverage": "67/67 official match rows",
+   "notes": "Joining soon \u2014 not yet joined the team.",
+   "matches": [
+    {
+     "date": "2022-01-09",
+     "leagueYear": 2022,
+     "league": "2022 Coed 18-39, 3.0",
+     "level": "3.0 mixed",
+     "format": "mixed",
+     "partner": "Lian Sun",
+     "opponents": [
+      "Jessmin Lau",
+      "Bruce Saberton"
+     ],
+     "score": "5-6",
+     "scoreRaw": "6-5",
+     "result": "L",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2022-01-09",
+     "leagueYear": 2022,
+     "league": "2022 Coed 18-39, 3.0",
+     "level": "3.0",
+     "format": "doubles",
+     "partner": "Zain Aziz",
+     "opponents": [
+      "Rick Miaw",
+      "Bruce Saberton"
+     ],
+     "score": "6-3",
+     "scoreRaw": "6-3",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2022-01-17",
+     "leagueYear": 2022,
+     "league": "2022 Coed 18-39, 3.0",
+     "level": "3.0",
+     "format": "doubles",
+     "partner": "Zain Aziz",
+     "opponents": [
+      "Prateek Singhal",
+      "Bruce Saberton"
+     ],
+     "score": "6-0",
+     "scoreRaw": "6-0",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2022-01-17",
+     "leagueYear": 2022,
+     "league": "2022 Coed 18-39, 3.0",
+     "level": "3.0 mixed",
+     "format": "mixed",
+     "partner": "Amy Chang",
+     "opponents": [
+      "Prateek Singhal",
+      "Jessmin Lau"
+     ],
+     "score": "6-2",
+     "scoreRaw": "6-2",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2022-02-12",
+     "leagueYear": 2022,
+     "league": "2022 Coed 18-39, 3.0",
+     "level": "3.0",
+     "format": "doubles",
+     "partner": "Zain Aziz",
+     "opponents": [
+      "Simon Hsu",
+      "Garrett Thompson"
+     ],
+     "score": "6-2",
+     "scoreRaw": "6-2",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2022-02-12",
+     "leagueYear": 2022,
+     "league": "2022 Coed 18-39, 3.0",
+     "level": "3.0 mixed",
+     "format": "mixed",
+     "partner": "Rachelle Muzones",
+     "opponents": [
+      "Katharine Mancini",
+      "Simon Hsu"
+     ],
+     "score": "6-3",
+     "scoreRaw": "6-3",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2022-02-26",
+     "leagueYear": 2022,
+     "league": "2022 Coed 18-39, 3.0",
+     "level": "3.0 mixed",
+     "format": "mixed",
+     "partner": "Donna Kim",
+     "opponents": [
+      "Kiffin Chu",
+      "Katharine Mancini"
+     ],
+     "score": "3-6",
+     "scoreRaw": "6-3",
+     "result": "L",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2022-02-26",
+     "leagueYear": 2022,
+     "league": "2022 Coed 18-39, 3.0",
+     "level": "3.0",
+     "format": "doubles",
+     "partner": "Zain Aziz",
+     "opponents": [
+      "Kiffin Chu",
+      "Stefan Huynh"
+     ],
+     "score": "6-5",
+     "scoreRaw": "6-5",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2022-03-12",
+     "leagueYear": 2022,
+     "league": "2022 Coed 18-39, 3.0",
+     "level": "3.0 mixed",
+     "format": "mixed",
+     "partner": "Amy Chang",
+     "opponents": [
+      "Prateek Singhal",
+      "Anita Zhen"
+     ],
+     "score": "4-6",
+     "scoreRaw": "6-4",
+     "result": "L",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2022-03-12",
+     "leagueYear": 2022,
+     "league": "2022 Coed 18-39, 3.0",
+     "level": "3.0",
+     "format": "doubles",
+     "partner": "Zain Aziz",
+     "opponents": [
+      "Zhihan Li",
+      "Prateek Singhal"
+     ],
+     "score": "6-1",
+     "scoreRaw": "6-1",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2022-04-03",
+     "leagueYear": 2022,
+     "league": "2022 Adult 18 & Over, 3.0 Men",
+     "level": "3.0",
+     "format": "doubles",
+     "partner": "Zain Aziz",
+     "opponents": [
+      "Amit Kejriwal",
+      "Raman Kumar"
+     ],
+     "score": "6-0, 7-5",
+     "scoreRaw": "6-0, 7-5",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2022-04-09",
+     "leagueYear": 2022,
+     "league": "2022 Adult 18 & Over, 3.0 Men",
+     "level": "3.0",
+     "format": "doubles",
+     "partner": "Zain Aziz",
+     "opponents": [
+      "Anupam Bahl",
+      "CJ Voss"
+     ],
+     "score": "6-1, 6-0",
+     "scoreRaw": "6-1, 6-0",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2022-04-16",
+     "leagueYear": 2022,
+     "league": "2022 Adult 18 & Over, 3.0 Men",
+     "level": "3.0",
+     "format": "doubles",
+     "partner": "Zain Aziz",
+     "opponents": [
+      "Zhe Yang",
+      "Zhe Zhang"
+     ],
+     "score": "6-3, 6-2",
+     "scoreRaw": "6-3, 6-2",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2022-04-23",
+     "leagueYear": 2022,
+     "league": "2022 Adult 18 & Over, 3.0 Men",
+     "level": "3.0",
+     "format": "doubles",
+     "partner": "Zain Aziz",
+     "opponents": [
+      "Jeff Stauber",
+      "Kaushik Purohit"
+     ],
+     "score": "6-1, 6-7, 0-1",
+     "scoreRaw": "1-6, 7-6, 1-0",
+     "result": "L",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2022-05-01",
+     "leagueYear": 2022,
+     "league": "2022 Adult 18 & Over, 3.0 Men",
+     "level": "3.0",
+     "format": "doubles",
+     "partner": "Zain Aziz",
+     "opponents": [
+      "Michael Robinson",
+      "Thomas Wilkinson"
+     ],
+     "score": "3-6, 6-2, 1-0",
+     "scoreRaw": "3-6, 6-2, 1-0",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2022-05-07",
+     "leagueYear": 2022,
+     "league": "2022 Adult 18 & Over, 3.0 Men",
+     "level": "3.0",
+     "format": "doubles",
+     "partner": "Zain Aziz",
+     "opponents": [
+      "Paul Rose",
+      "Chester Weir"
+     ],
+     "score": "6-3, 5-7, 1-0",
+     "scoreRaw": "6-3, 5-7, 1-0",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2022-05-31",
+     "leagueYear": 2022,
+     "league": "2022 Adult 18 & Over, 3.0 Men",
+     "level": "3.0",
+     "format": "doubles",
+     "partner": "Zain Aziz",
+     "opponents": [
+      "Charlie Hsu",
+      "Bryan Goode"
+     ],
+     "score": "6-3, 6-1",
+     "scoreRaw": "6-3, 6-1",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2022-07-13",
+     "leagueYear": 2022,
+     "league": "2022 One Doubles 3.0",
+     "level": "3.0",
+     "format": "doubles",
+     "partner": "Zain Aziz",
+     "opponents": [
+      "Samuele Carpineti",
+      "Max Ciccotosto"
+     ],
+     "score": "2-6, 0-6",
+     "scoreRaw": "6-2, 6-0",
+     "result": "L",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2022-07-19",
+     "leagueYear": 2022,
+     "league": "2022 One Doubles 3.0",
+     "level": "3.0",
+     "format": "doubles",
+     "partner": "Zain Aziz",
+     "opponents": [
+      "Joseph Allison",
+      "Justin VonGortler"
+     ],
+     "score": "4-6, 4-6",
+     "scoreRaw": "6-4, 6-4",
+     "result": "L",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2022-07-21",
+     "leagueYear": 2022,
+     "league": "2022 One Doubles 3.0",
+     "level": "3.0",
+     "format": "doubles",
+     "partner": "Zain Aziz",
+     "opponents": [
+      "Patrick Lamoria",
+      "Tom Miller"
+     ],
+     "score": "6-7, 6-0, 0-1",
+     "scoreRaw": "7-6, 0-6, 1-0",
+     "result": "L",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2022-07-28",
+     "leagueYear": 2022,
+     "league": "2022 One Doubles 3.0",
+     "level": "3.0",
+     "format": "doubles",
+     "partner": "Zain Aziz",
+     "opponents": [
+      "Tamer Ozkaraoglu",
+      "Alexander Stark"
+     ],
+     "score": "6-3, 6-7, 0-1",
+     "scoreRaw": "3-6, 7-6, 1-0",
+     "result": "L",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2022-08-01",
+     "leagueYear": 2022,
+     "league": "2022 One Doubles 3.5",
+     "level": "3.5",
+     "format": "doubles",
+     "partner": "Tipu Qureshi",
+     "opponents": [
+      "Doug Wray",
+      "Arun Abraham"
+     ],
+     "score": "3-6, 3-6",
+     "scoreRaw": "6-3, 6-3",
+     "result": "L",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2022-08-08",
+     "leagueYear": 2022,
+     "league": "2022 One Doubles 3.5",
+     "level": "3.5",
+     "format": "doubles",
+     "partner": "Tipu Qureshi",
+     "opponents": [
+      "Jason Gurney",
+      "Sean Kelly"
+     ],
+     "score": "4-6, 2-6",
+     "scoreRaw": "6-4, 6-2",
+     "result": "L",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2022-09-10",
+     "leagueYear": 2023,
+     "league": "2023 Mixed 18 & Over, 6.0",
+     "level": "6.0 mixed",
+     "format": "mixed",
+     "partner": "Princess Rosal",
+     "opponents": [
+      "Jonathan Brown",
+      "Mimi Cook"
+     ],
+     "score": "6-2, 6-2",
+     "scoreRaw": "6-2, 6-2",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2022-09-17",
+     "leagueYear": 2023,
+     "league": "2023 Mixed 18 & Over, 6.0",
+     "level": "6.0 mixed",
+     "format": "mixed",
+     "partner": "Princess Rosal",
+     "opponents": [
+      "Jennifer Grant",
+      "John Maurer"
+     ],
+     "score": "6-1, 3-6, 1-0",
+     "scoreRaw": "6-1, 3-6, 1-0",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2022-10-01",
+     "leagueYear": 2023,
+     "league": "2023 Mixed 18 & Over, 6.0",
+     "level": "6.0 mixed",
+     "format": "mixed",
+     "partner": "Lauren Stillwell",
+     "opponents": [
+      "Christina Ntouniaoglou",
+      "Chris Bevan"
+     ],
+     "score": "6-2, 6-1",
+     "scoreRaw": "6-2, 6-1",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2022-10-22",
+     "leagueYear": 2023,
+     "league": "2023 Mixed 18 & Over, 6.0",
+     "level": "6.0 mixed",
+     "format": "mixed",
+     "partner": "Lauren Stillwell",
+     "opponents": [
+      "Jianzhe Luo",
+      "Carmen Zlateff"
+     ],
+     "score": "4-6, 6-1, 1-0",
+     "scoreRaw": "4-6, 6-1, 1-0",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2022-12-08",
+     "leagueYear": 2023,
+     "league": "2023 Mixed 6.0 Championship",
+     "level": "6.0 mixed",
+     "format": "mixed",
+     "partner": "Lauren Stillwell",
+     "opponents": [
+      "Sasha Moinzadeh",
+      "Kamyar Moinzadeh"
+     ],
+     "score": "6-4, 6-2",
+     "scoreRaw": "6-4, 6-2",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2023-02-05",
+     "leagueYear": 2023,
+     "league": "2023 Winter Singles Flex 3.0",
+     "level": "3.0",
+     "format": "singles",
+     "partner": null,
+     "opponents": [
+      "Randy Barber"
+     ],
+     "score": "6-0, 6-0",
+     "scoreRaw": "6-0, 6-0",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2023-02-13",
+     "leagueYear": 2023,
+     "league": "2023 Winter Singles Flex 3.0",
+     "level": "3.0",
+     "format": "singles",
+     "partner": null,
+     "opponents": [
+      "Marshall Winget"
+     ],
+     "score": "6-2, 4-6, 1-0",
+     "scoreRaw": "6-2, 4-6, 1-0",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2023-02-20",
+     "leagueYear": 2023,
+     "league": "2023 Winter Singles Flex 3.0",
+     "level": "3.0",
+     "format": "singles",
+     "partner": null,
+     "opponents": [
+      "Mark Seko"
+     ],
+     "score": "6-0, 6-0",
+     "scoreRaw": "6-0, 6-0",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2023-03-12",
+     "leagueYear": 2023,
+     "league": "2023 Coed 18-39, 3.0",
+     "level": "3.0 mixed",
+     "format": "mixed",
+     "partner": "Kelsey Duncombe-Smith",
+     "opponents": [
+      "Michael Gostintsev",
+      "Alix Jansma"
+     ],
+     "score": "6-5",
+     "scoreRaw": "6-5",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2023-03-12",
+     "leagueYear": 2023,
+     "league": "2023 Coed 18-39, 3.0",
+     "level": "3.0",
+     "format": "doubles",
+     "partner": "Ruinan Liu",
+     "opponents": [
+      "Michael Gostintsev",
+      "Nick Richmond"
+     ],
+     "score": "6-1",
+     "scoreRaw": "6-1",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2023-04-15",
+     "leagueYear": 2023,
+     "league": "2023 Adult 18 & Over, 3.0 Men",
+     "level": "3.0",
+     "format": "doubles",
+     "partner": "Zain Aziz",
+     "opponents": [
+      "Matt Youngquist",
+      "Ye Tao"
+     ],
+     "score": "6-1, 6-3",
+     "scoreRaw": "6-1, 6-3",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2023-05-06",
+     "leagueYear": 2023,
+     "league": "2023 Adult 18 & Over, 3.0 Men",
+     "level": "3.0",
+     "format": "doubles",
+     "partner": "Zain Aziz",
+     "opponents": [
+      "Tee Yokobe",
+      "Owen Mears"
+     ],
+     "score": "3-6, 6-1, 1-0",
+     "scoreRaw": "3-6, 6-1, 1-0",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2023-05-07",
+     "leagueYear": 2023,
+     "league": "2023 Adult 18 & Over, 3.0 Men",
+     "level": "3.0",
+     "format": "doubles",
+     "partner": "Zain Aziz",
+     "opponents": [
+      "Vikas Pabreja",
+      "Deepak Khullar"
+     ],
+     "score": "6-4, 3-6, 0-1",
+     "scoreRaw": "4-6, 6-3, 1-0",
+     "result": "L",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2023-05-12",
+     "leagueYear": 2023,
+     "league": "2023 Adult 18 & Over, 3.0 Men",
+     "level": "3.0",
+     "format": "doubles",
+     "partner": "Zain Aziz",
+     "opponents": [
+      "James Williams",
+      "Jeremy Jones"
+     ],
+     "score": "6-4, 6-0",
+     "scoreRaw": "6-4, 6-0",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2023-05-21",
+     "leagueYear": 2023,
+     "league": "2023 Adult 18 & Over, 3.0 Men",
+     "level": "3.0",
+     "format": "doubles",
+     "partner": "Ruinan Liu",
+     "opponents": [
+      "Rohit Yengisetty",
+      "Ravi Subramanian"
+     ],
+     "score": "6-1, 6-0",
+     "scoreRaw": "6-1, 6-0",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2023-05-29",
+     "leagueYear": 2023,
+     "league": "2023 Winter Singles Flex 3.0",
+     "level": "3.0",
+     "format": "singles",
+     "partner": null,
+     "opponents": [
+      "John Szerszen"
+     ],
+     "score": "6-0, 6-0",
+     "scoreRaw": "6-0, 6-0",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2023-06-19",
+     "leagueYear": 2023,
+     "league": "2023 Winter Singles Flex 3.0",
+     "level": "3.0",
+     "format": "singles",
+     "partner": null,
+     "opponents": [
+      "Chenyan Xiong"
+     ],
+     "score": "2-6, 4-3",
+     "scoreRaw": "6-2, 3-4",
+     "result": "L",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2023-08-07",
+     "leagueYear": 2023,
+     "league": "2023 One Doubles 3.0",
+     "level": "3.0",
+     "format": "doubles",
+     "partner": "Zain Aziz",
+     "opponents": [
+      "Patrick Lamoria",
+      "Tom Miller"
+     ],
+     "score": "1-6, 6-4, 0-1",
+     "scoreRaw": "6-1, 4-6, 1-0",
+     "result": "L",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2023-08-08",
+     "leagueYear": 2023,
+     "league": "2023 One Doubles 3.0",
+     "level": "3.0",
+     "format": "doubles",
+     "partner": "Zain Aziz",
+     "opponents": [
+      "Chitradeep Barman",
+      "Pritam Karmakar"
+     ],
+     "score": "6-1, 6-1",
+     "scoreRaw": "6-1, 6-1",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2023-08-09",
+     "leagueYear": 2023,
+     "league": "2023 One Doubles 3.0",
+     "level": "3.0",
+     "format": "doubles",
+     "partner": "Zain Aziz",
+     "opponents": [
+      "Jason Buchanan",
+      "Michael Gostintsev"
+     ],
+     "score": "6-2, 6-2",
+     "scoreRaw": "6-2, 6-2",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2023-09-17",
+     "leagueYear": 2024,
+     "league": "2024 Mixed 18 & Over, 6.0",
+     "level": "6.0 mixed",
+     "format": "mixed",
+     "partner": "Liz Hamren",
+     "opponents": [
+      "Paul Moosman",
+      "Barbara Smith"
+     ],
+     "score": "7-5, 6-0",
+     "scoreRaw": "7-5, 6-0",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2023-09-23",
+     "leagueYear": 2024,
+     "league": "2024 Mixed 18 & Over, 6.0",
+     "level": "6.0 mixed",
+     "format": "mixed",
+     "partner": "Kelsey Duncombe-Smith",
+     "opponents": [
+      "Mayumi Willgerodt",
+      "Ted Kalmus"
+     ],
+     "score": "6-1, 6-0",
+     "scoreRaw": "6-1, 6-0",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2023-09-24",
+     "leagueYear": 2024,
+     "league": "2024 Mixed 18 & Over, 6.0",
+     "level": "6.0 mixed",
+     "format": "mixed",
+     "partner": "Princess Rosal",
+     "opponents": [
+      "Christopher Dickinson",
+      "Delyse Dickinson"
+     ],
+     "score": "6-4, 6-4",
+     "scoreRaw": "6-4, 6-4",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2023-09-29",
+     "leagueYear": 2024,
+     "league": "2024 Mixed 18 & Over, 6.0",
+     "level": "6.0 mixed",
+     "format": "mixed",
+     "partner": "Liz Hamren",
+     "opponents": [
+      "Elizabeth Sofranek",
+      "Steve Stetter"
+     ],
+     "score": "4-6, 6-1, 0-1",
+     "scoreRaw": "6-4, 1-6, 1-0",
+     "result": "L",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2023-10-07",
+     "leagueYear": 2024,
+     "league": "2024 Mixed 18 & Over, 6.0",
+     "level": "6.0 mixed",
+     "format": "mixed",
+     "partner": "Princess Rosal",
+     "opponents": [
+      "Salome Koloffon Tella",
+      "Han Zhao"
+     ],
+     "score": "6-3, 6-1",
+     "scoreRaw": "6-3, 6-1",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2023-11-18",
+     "leagueYear": 2024,
+     "league": "2024 Mixed 18 & Over, 6.0",
+     "level": "6.0 mixed",
+     "format": "mixed",
+     "partner": "Princess Rosal",
+     "opponents": [
+      "Grant Li",
+      "Chuyue Wu"
+     ],
+     "score": "7-5, 6-3",
+     "scoreRaw": "7-5, 6-3",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2024-04-12",
+     "leagueYear": 2024,
+     "league": "2024 Adult 18 & Over, 3.5 Men",
+     "level": "3.5",
+     "format": "doubles",
+     "partner": "Amit Mahajan",
+     "opponents": [
+      "Kshitij Gaipal",
+      "Jason Young"
+     ],
+     "score": "6-2, 6-1",
+     "scoreRaw": "6-2, 6-1",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2024-05-03",
+     "leagueYear": 2024,
+     "league": "2024 Adult 18 & Over, 3.0 Men",
+     "level": "3.0",
+     "format": "doubles",
+     "partner": "Siddharth Bhatia",
+     "opponents": [
+      "Li Wang",
+      "Ivan Hernandez Serrano"
+     ],
+     "score": "6-1, 6-3",
+     "scoreRaw": "6-1, 6-3",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2024-05-11",
+     "leagueYear": 2024,
+     "league": "2024 Adult 18 & Over, 3.0 Men",
+     "level": "3.0",
+     "format": "doubles",
+     "partner": "Siddharth Bhatia",
+     "opponents": [
+      "Jared Oren",
+      "Chase Costello"
+     ],
+     "score": "6-0, 6-1",
+     "scoreRaw": "6-0, 6-1",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2024-05-11",
+     "leagueYear": 2024,
+     "league": "2024 Adult 18 & Over, 3.5 Men",
+     "level": "3.5",
+     "format": "doubles",
+     "partner": "Fernando Martinez",
+     "opponents": [
+      "Si Won Choi",
+      "Peter Kim-Himmelfarb"
+     ],
+     "score": "6-7, 4-6",
+     "scoreRaw": "7-6, 6-4",
+     "result": "L",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2024-08-06",
+     "leagueYear": 2024,
+     "league": "2024 One Doubles 3.0",
+     "level": "3.0",
+     "format": "doubles",
+     "partner": "Zain Aziz",
+     "opponents": [
+      "Jason LeeKeenan",
+      "Murali Musturnagarajan"
+     ],
+     "score": "3-6, 6-3, 0-1",
+     "scoreRaw": "6-3, 3-6, 1-0",
+     "result": "L",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2024-08-10",
+     "leagueYear": 2024,
+     "league": "2024 Section Championship, Adult 18+ 3.0",
+     "level": "3.0",
+     "format": "singles",
+     "partner": null,
+     "opponents": [],
+     "score": "6-0, 6-0",
+     "scoreRaw": "6-0, 6-0",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2024-09-06",
+     "leagueYear": 2025,
+     "league": "2025 Mixed 18 & Over, 6.0",
+     "level": "6.0 mixed",
+     "format": "mixed",
+     "partner": "Kelsey Duncombe-Smith",
+     "opponents": [
+      "Namchee Chan",
+      "Justin Fu"
+     ],
+     "score": "2-6, 6-0, 1-0",
+     "scoreRaw": "2-6, 6-0, 1-0",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2024-09-15",
+     "leagueYear": 2025,
+     "league": "2025 Mixed 18 & Over, 6.0",
+     "level": "6.0 mixed",
+     "format": "mixed",
+     "partner": "Janine Sy",
+     "opponents": [
+      "Thomas Hei",
+      "Laura Rochford"
+     ],
+     "score": "6-4, 6-3",
+     "scoreRaw": "6-4, 6-3",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2024-10-13",
+     "leagueYear": 2025,
+     "league": "2025 Mixed 18 & Over, 6.0",
+     "level": "6.0 mixed",
+     "format": "mixed",
+     "partner": "Brianne Kliphardt",
+     "opponents": [
+      "Raluca Petruta",
+      "Cristian Petruta"
+     ],
+     "score": "6-1, 6-2",
+     "scoreRaw": "6-1, 6-2",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2024-10-18",
+     "leagueYear": 2024,
+     "league": "2024 National, Adult 18+ 3.0",
+     "level": "3.0",
+     "format": "doubles",
+     "partner": "Siddharth Bhatia",
+     "opponents": [
+      "Heber Maynez",
+      "Ivan Rodriguez"
+     ],
+     "score": "6-0, 6-0",
+     "scoreRaw": "6-0, 6-0",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2024-10-19",
+     "leagueYear": 2024,
+     "league": "2024 National, Adult 18+ 3.0",
+     "level": "3.0",
+     "format": "doubles",
+     "partner": "Siddharth Bhatia",
+     "opponents": [
+      "Damon Grothe",
+      "Jared Ruxer"
+     ],
+     "score": "4-6, 2-6",
+     "scoreRaw": "6-4, 6-2",
+     "result": "L",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2024-10-20",
+     "leagueYear": 2024,
+     "league": "2024 National Semifinals/Final, Adult 18+ 3.0",
+     "level": "3.0",
+     "format": "doubles",
+     "partner": "Tian Li",
+     "opponents": [
+      "Nikhil Prakash",
+      "Henry Lu"
+     ],
+     "score": "6-3, 6-3",
+     "scoreRaw": "6-3, 6-3",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2025-04-05",
+     "leagueYear": 2025,
+     "league": "2025 Adult 18 & Over, 3.5 Men",
+     "level": "3.5",
+     "format": "doubles",
+     "partner": "Zain Aziz",
+     "opponents": [
+      "Ryan Flaviano Villa-real",
+      "Atsushi Yoshida"
+     ],
+     "score": "6-3, 6-2",
+     "scoreRaw": "6-3, 6-2",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2025-04-20",
+     "leagueYear": 2025,
+     "league": "2025 Adult 18 & Over, 3.5 Men",
+     "level": "3.5",
+     "format": "doubles",
+     "partner": "Zain Aziz",
+     "opponents": [
+      "Jay Patel",
+      "Mike Messer"
+     ],
+     "score": "6-2, 6-3",
+     "scoreRaw": "6-2, 6-3",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2025-05-17",
+     "leagueYear": 2025,
+     "league": "2025 Adult 18 & Over, 3.5 Men",
+     "level": "3.5",
+     "format": "doubles",
+     "partner": "Zain Aziz",
+     "opponents": [
+      "Beagan Nguy",
+      "Victor Hoang"
+     ],
+     "score": "6-4, 2-6, 0-1",
+     "scoreRaw": "4-6, 6-2, 1-0",
+     "result": "L",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2026-03-27",
+     "leagueYear": 2026,
+     "league": "2026 Adult 18 & Over, 3.5 Men",
+     "level": "3.5",
+     "format": "doubles",
+     "partner": "Zain Aziz",
+     "opponents": [
+      "Ramesh Ganesh",
+      "Rohan Singh"
+     ],
+     "score": "6-2, 6-4",
+     "scoreRaw": "6-2, 6-4",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2026-04-11",
+     "leagueYear": 2026,
+     "league": "2026 Adult 18 & Over, 3.5 Men",
+     "level": "3.5",
+     "format": "doubles",
+     "partner": "Zain Aziz",
+     "opponents": [
+      "Austin Chen",
+      "Brian Ko"
+     ],
+     "score": "6-3, 7-6",
+     "scoreRaw": "6-3, 7-6",
+     "result": "W",
+     "source": "TennisLink official"
+    },
+    {
+     "date": "2026-05-17",
+     "leagueYear": 2026,
+     "league": "2026 Adult 18 & Over, 3.5 Men",
+     "level": "3.5",
+     "format": "doubles",
+     "partner": "Zain Aziz",
+     "opponents": [
+      "Chris Morse",
+      "Robert Sciranko"
+     ],
+     "score": "6-3, 3-6, 0-1",
+     "scoreRaw": "3-6, 6-3, 1-0",
+     "result": "L",
      "source": "TennisLink official"
     }
    ]
