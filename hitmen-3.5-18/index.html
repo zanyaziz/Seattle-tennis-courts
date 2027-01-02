@@ -68,15 +68,20 @@ table.ps td.c-num{white-space:nowrap;text-align:center;font-size:12.5px;letter-s
 table.ps td.c-usta{font-weight:800}
 table.ps tbody tr:nth-child(even) td{background:#f6f7f4}
 table.ps .c-player{width:auto;min-width:0;overflow-wrap:break-word;padding-left:6px}
-table.ps .c-usta{width:62px}table.ps .c-s{width:50px}table.ps .c-d{width:52px}
+table.ps .c-usta{width:62px}table.ps .c-s{width:58px}table.ps .c-d{width:60px}
 table.ps .c-mx{width:50px}table.ps .c-team{width:46px}
+table.ps th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
+dialog.colhelp{border:1px solid #cfd2c4;border-radius:14px;padding:18px;max-width:min(340px,calc(100vw - 48px));box-shadow:0 12px 40px rgba(0,0,0,.25)}
+dialog.colhelp::backdrop{background:rgba(0,0,0,.35)}
+dialog.colhelp h3{margin:0 0 8px}dialog.colhelp p{margin:0 0 14px;line-height:1.45}
+dialog.colhelp form{text-align:right}dialog.colhelp button{padding:8px 16px;border-radius:999px;border:2px solid #111;background:#b7d929;font-weight:700;cursor:pointer}
 .pscard{padding:14px 12px}
 @media(max-width:480px){.pscard{padding:12px 6px}table.ps{font-size:13px}
-table.ps th{font-size:11px;letter-spacing:.4px;padding:8px 2px}
+table.ps th{font-size:9.5px;letter-spacing:0;padding:8px 1px;white-space:normal;overflow-wrap:break-word}
 table.ps td{padding:9px 2px}table.ps td.c-player{padding-left:4px;padding-right:5px}
 table.ps td.c-num{font-size:12px}
-table.ps .c-usta{width:58px}table.ps .c-s{width:44px}table.ps .c-d{width:46px}
-table.ps .c-mx{width:44px}table.ps .c-team{width:38px}
+table.ps .c-usta{width:54px}table.ps .c-s{width:48px}table.ps .c-d{width:50px}
+table.ps .c-mx{width:42px}table.ps .c-team{width:36px}
 table.ps .small{font-size:11.5px}}
 .scrollx{overflow-x:auto}
 .win{color:#3d7a00;font-weight:800}.loss{color:var(--red);font-weight:800}
@@ -119,8 +124,13 @@ const ROSTER=["Ibrahim Mushtaq", "Zain Aziz", "Dat Nguyen", "Phat Trinh", "Ethan
 const INCOMING=[];
 const DISPLAY={'Lik Wong':'Lik Wong (Alex)'};
 const NTRP_FALLBACK={"Ibrahim Mushtaq": "3.5", "Zain Aziz": "3.5", "Dat Nguyen": "3.5", "Phat Trinh": "3.5", "Ethan Stakoff": "3.5", "Evan Greenberg": "3.5", "Eliezer Cabrera Marin": "3.5", "Bao Trinh": "3.5", "Huy Ngo": "3.5", "Zohair Mokarim": "3.5", "Harben Mahil": "3.0", "Timothy Lam": "3.0", "Derrick Robb": "3.5", "Aafiq Akram": "3.0", "Cristian Gherghina": "3.5", "Tim Huynh": "3.0", "Tuan Nguyen": "3.5", "Naveed Aziz": "3.0", "Utsav Jain": "3.0"};
+const TEAM_SEASON='2026'; // Player Stats season column: 2026 RTC-Hitmen-Aziz
 const TEAM_RECORD={"Ibrahim Mushtaq": {"wins": 9, "losses": 2}, "Zain Aziz": {"wins": 7, "losses": 2}, "Dat Nguyen": {"wins": 7, "losses": 2}, "Phat Trinh": {"wins": 5, "losses": 3}, "Ethan Stakoff": {"wins": 4, "losses": 7}, "Evan Greenberg": {"wins": 4, "losses": 1}, "Eliezer Cabrera Marin": {"wins": 3, "losses": 6}, "Bao Trinh": {"wins": 2, "losses": 4}, "Huy Ngo": {"wins": 2, "losses": 2}, "Zohair Mokarim": {"wins": 2, "losses": 1}, "Harben Mahil": {"wins": 1, "losses": 2}, "Timothy Lam": {"wins": 1, "losses": 1}, "Derrick Robb": {"wins": 0, "losses": 4}, "Aafiq Akram": {"wins": 0, "losses": 1}, "Cristian Gherghina": {"wins": 0, "losses": 1}, "Tim Huynh": {"wins": 0, "losses": 1}, "Tuan Nguyen": {"wins": 0, "losses": 1}, "Naveed Aziz": {"wins": 0, "losses": 0}, "Utsav Jain": {"wins": 0, "losses": 0}}; // 2026 Hitmen W-L
 const DID_NOT_PLAY=["Naveed Aziz", "Utsav Jain"];
+const COL_HELP={USTA:'All-time official USTA win–loss record from TennisLink, across every team and season.',Singles:'All-time official USTA singles win–loss record.',Doubles:'All-time official USTA doubles win–loss record (men\'s doubles; mixed is separate).',Mixed:'All-time official USTA mixed doubles win–loss record.'};
+COL_HELP[TEAM_SEASON]=TEAM_SEASON+' Hitmen team win–loss record this season — practice games + team USTA results'+(TEAM_SEASON==='2026'?' (2026 RTC-Hitmen-Aziz, local season + playoffs)':'')+'.';
+function colHead(cls,label){const help=COL_HELP[label]||label;return `<th class="${cls}" title="${help}"><button type="button" title="${help}" aria-haspopup="dialog" onclick="showColHelp('${label}')">${label}</button></th>`;}
+function showColHelp(label){let d=document.getElementById('colHelp');if(!d){d=document.createElement('dialog');d.id='colHelp';d.className='colhelp';d.innerHTML='<h3></h3><p></p><form method="dialog"><button>Close</button></form>';d.addEventListener('click',e=>{if(e.target===d)d.close();});document.body.appendChild(d);}d.querySelector('h3').textContent=label;d.querySelector('p').textContent=COL_HELP[label]||label;if(!d.open)d.showModal();}
 function allPlayers(){const set=new Set([...ROSTER,...INCOMING]);
  (D.status.people||[]).forEach(p=>set.add(canon(p.playerName)));
  ((D.availability||{}).players||[]).forEach(p=>set.add(canon(p.name)));
@@ -217,16 +227,16 @@ const rows=names.map(name=>{const hist=histPlayers[name]||null;const ms=(hist&&h
   sW:cnt('singles','W'),sL:cnt('singles','L'),dW:cnt('doubles','W'),dL:cnt('doubles','L'),mxW:cnt('mixed','W'),mxL:cnt('mixed','L'),
   team:TEAM_RECORD[name]||st[name]||{wins:0,losses:0},incoming:INCOMING.includes(name),dnp:DID_NOT_PLAY.includes(name)};})
  .sort((a,b)=>((b.dynNum??-1)-(a.dynNum??-1))||a.name.localeCompare(b.name));
-el.innerHTML=`<div class="expl"><b>Player Stats</b> — sorted by dynamic rating estimate (highest first; players without an estimate last). Tap a name for full detail stats. USTA W–L is all-time official TennisLink; Team W–L is 2026 RTC-Hitmen-Aziz W–L (local + playoffs).</div>
+el.innerHTML=`<div class="expl"><b>Player Stats</b> — sorted by dynamic rating estimate (highest first; players without an estimate last). Tap a name for full detail stats. USTA W–L is all-time official TennisLink; ${TEAM_SEASON} W–L is Hitmen practice + team USTA results this season. Tap a column header for what it means.</div>
 <div class="card pscard"><table class="ps"><colgroup><col class="c-player"><col class="c-usta"><col class="c-s"><col class="c-d"><col class="c-mx"><col class="c-team"></colgroup>
-<thead><tr><th class="c-player">Player</th><th class="c-usta" title="All-time USTA W–L">USTA</th><th class="c-s" title="Singles W–L">S</th><th class="c-d" title="Doubles W–L">D</th><th class="c-mx" title="Mixed doubles W–L">Mx</th><th class="c-team" title="Team W–L">Team</th></tr></thead><tbody>
+<thead><tr><th class="c-player">Player</th>${colHead('c-usta','USTA')}${colHead('c-s','Singles')}${colHead('c-d','Doubles')}${colHead('c-mx','Mixed')}${colHead('c-team',TEAM_SEASON)}</tr></thead><tbody>
 ${rows.map(p=>`<tr><td class="c-player">${plink(p.name,DISPLAY[p.name])}${p.incoming?' <span class="badge owe">joining soon</span>':''}${p.dnp?' <span class="badge none">did not play</span>':''}<br><span class="small">${p.rating?'NTRP '+p.rating+' · ':''}${p.dyn!=null?'Dyn est. '+p.dyn:'Dyn est. —'}</span></td>
 <td class="c-num c-usta">${p.hasUsta?p.ustaW+'–'+p.ustaL:'—'}</td>
 <td class="c-num">${p.hasUsta?p.sW+'–'+p.sL:'—'}</td>
 <td class="c-num">${p.hasUsta?p.dW+'–'+p.dL:'—'}</td>
 <td class="c-num">${p.hasUsta?p.mxW+'–'+p.mxL:'—'}</td>
 <td class="c-num">${p.team.wins}–${p.team.losses}</td></tr>`).join('')}
-</tbody></table><p class="small">All W–L. USTA = all-time total (S singles + D doubles + Mx mixed). Dynamic ratings are third-party estimates, not official USTA. 2026 roster: 19 players, 17 played; Naveed Aziz and Utsav Jain rostered but did not play.</p></div>`;}
+</tbody></table><p class="small">All W–L. USTA = all-time total (Singles + Doubles + Mixed). Dynamic ratings are third-party estimates, not official USTA. 2026 roster: 19 players, 17 played; Naveed Aziz and Utsav Jain rostered but did not play.</p></div>`;}
 else if(tab==='lad'){const{st,results}=computeStats();
 let rows;
 if(mode==='ladder'){rows=ladderOrder(results).map(n=>st[n]);}
