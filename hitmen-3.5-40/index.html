@@ -119,10 +119,11 @@ const ROSTER=['Aafiq Akram','Amit Mahajan','Corey Klein','Derrick Mueller','Fang
 const INCOMING=['Zohair Mokarim']; // joining soon; official history imported
 const DISPLAY={'Lik Wong':'Lik Wong (Alex)'};
 const NTRP_FALLBACK={'Derrick Mueller':'3.5','Zohair Mokarim':'3.5'};
+const TEAM_RECORD={}; // per-page team W-L override (18+ 2026 Hitmen)
+const DID_NOT_PLAY=[];
 function allPlayers(){const set=new Set([...ROSTER,...INCOMING]);
  (D.status.people||[]).forEach(p=>set.add(canon(p.playerName)));
  ((D.availability||{}).players||[]).forEach(p=>set.add(canon(p.name)));
- Object.keys(((D.history||{}).players)||{}).forEach(n=>set.add(canon(n)));
  (D.ladder.results||[]).forEach(r=>[...r.teamA,...r.teamB].forEach(n=>set.add(canon(n))));
  return [...set];}
 function parseScore(score){let gA=0,gB=0,sets=0;
@@ -166,7 +167,20 @@ window.addEventListener('popstate',()=>{playerView=null;tab='home';initPlayerFro
 
 function render(){if(!D)return;const el=document.getElementById('app');
 document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===tab||(tab==='player'&&x.dataset.t===playerReturn)));
-if(tab==='home'){const t=D.status.totals;
+if(tab==='home'&&D.teamInfo){const ti=D.teamInfo;
+el.innerHTML=`<div class="card"><h3 style="margin:4px 0">${ti.title}</h3>
+<p style="margin:4px 0">${ti.summary}</p>
+<p class="small">${ti.detail}</p></div>
+<div class="card"><h3 style="margin:4px 0">2026 schedule &amp; results</h3>
+<table><tr><th>Date</th><th>Opponent</th><th>Result</th></tr>
+${ti.results.map(r=>`<tr><td>${r.date}</td><td>${r.homeAway} vs ${r.opponent}</td><td><b>${r.result}</b></td></tr>`).join('')}
+</table></div>
+<div class="card"><h3 style="margin:4px 0">Roster — 2026 Hitmen W–L</h3>
+<table><tr><th>Player</th><th>2026 Team</th></tr>
+${D.status.people.map(p=>{const tr=TEAM_RECORD[p.playerName]||{wins:0,losses:0};
+return `<tr><td>${plink(p.playerName)}${p.isOrganizer?' <span class="small">(captain)</span>':''}${DID_NOT_PLAY.includes(p.playerName)?' <span class="badge none">did not play</span>':''}</td><td>${tr.wins}–${tr.losses}</td></tr>`}).join('')}
+</table><p class="small">Expenses: none recorded yet for this team.</p></div>`;}
+else if(tab==='home'){const t=D.status.totals;
 el.innerHTML=`<div class="card"><div class="totals">
 <div class="tot"><b>${$(t.chargedCents)}</b><span>Charged</span></div>
 <div class="tot"><b>${$(t.collectedCents)}</b><span>Collected</span></div>
@@ -192,7 +206,7 @@ else if(tab==='ps'){const{st}=computeStats();
 const histPlayers=((D.history||{}).players)||{};
 const ntrp={};((D.availability||{}).players||[]).forEach(p=>ntrp[canon(p.name)]=p.ntrp);
 const dynVal=v=>{if(v==null)return null;const nums=String(v).match(/[0-9.]+/g);return nums?nums.reduce((t,x)=>t+ +x,0)/nums.length:null;};
-const names=[...ROSTER,...INCOMING,...Object.keys(histPlayers).map(canon).filter(n=>!ROSTER.includes(n)&&!INCOMING.includes(n))];
+const names=[...ROSTER,...INCOMING]; // roster-filtered per page; shared history may hold other teams' players
 const rows=names.map(name=>{const hist=histPlayers[name]||null;const ms=(hist&&hist.matches)||[];
  const cnt=(f,r)=>ms.filter(m=>m.format===f&&m.result===r).length;
  const dyn=hist?hist.dynamicEstimate:null;
@@ -201,12 +215,12 @@ const rows=names.map(name=>{const hist=histPlayers[name]||null;const ms=(hist&&h
   ustaL:hist&&hist.official?hist.official.losses:ms.filter(m=>m.result==='L').length,
   hasUsta:!!(hist&&(hist.official||ms.length)),
   sW:cnt('singles','W'),sL:cnt('singles','L'),dW:cnt('doubles','W'),dL:cnt('doubles','L'),mxW:cnt('mixed','W'),mxL:cnt('mixed','L'),
-  team:st[name]||{wins:0,losses:0},incoming:INCOMING.includes(name)};})
+  team:TEAM_RECORD[name]||st[name]||{wins:0,losses:0},incoming:INCOMING.includes(name),dnp:DID_NOT_PLAY.includes(name)};})
  .sort((a,b)=>((b.dynNum??-1)-(a.dynNum??-1))||a.name.localeCompare(b.name));
 el.innerHTML=`<div class="expl"><b>Player Stats</b> — sorted by dynamic rating estimate (highest first; players without an estimate last). Tap a name for full detail stats. USTA W–L is all-time official TennisLink; Team W–L is Hitmen practice + team USTA results.</div>
 <div class="card pscard"><table class="ps"><colgroup><col class="c-player"><col class="c-usta"><col class="c-s"><col class="c-d"><col class="c-mx"><col class="c-team"></colgroup>
 <thead><tr><th class="c-player">Player</th><th class="c-usta" title="All-time USTA W–L">USTA</th><th class="c-s" title="Singles W–L">S</th><th class="c-d" title="Doubles W–L">D</th><th class="c-mx" title="Mixed doubles W–L">Mx</th><th class="c-team" title="Team W–L">Team</th></tr></thead><tbody>
-${rows.map(p=>`<tr><td class="c-player">${plink(p.name,DISPLAY[p.name])}${p.incoming?' <span class="badge owe">joining soon</span>':''}<br><span class="small">${p.rating?'NTRP '+p.rating+' · ':''}${p.dyn!=null?'Dyn est. '+p.dyn:'Dyn est. —'}</span></td>
+${rows.map(p=>`<tr><td class="c-player">${plink(p.name,DISPLAY[p.name])}${p.incoming?' <span class="badge owe">joining soon</span>':''}${p.dnp?' <span class="badge none">did not play</span>':''}<br><span class="small">${p.rating?'NTRP '+p.rating+' · ':''}${p.dyn!=null?'Dyn est. '+p.dyn:'Dyn est. —'}</span></td>
 <td class="c-num c-usta">${p.hasUsta?p.ustaW+'–'+p.ustaL:'—'}</td>
 <td class="c-num">${p.hasUsta?p.sW+'–'+p.sL:'—'}</td>
 <td class="c-num">${p.hasUsta?p.dW+'–'+p.dL:'—'}</td>
@@ -234,7 +248,12 @@ ${[...results].reverse().map(r=>`<p style="margin:8px 0"><span class="small">${r
 <p class="small">Post practice scores in the WhatsApp group, winning team first. Sets or best of 8 games; tiebreak recorded 1–0 with exact score in brackets. USTA match results are added after match days.</p></div>`;
 document.querySelectorAll('.toggle button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;render();});}
 else{const av=D.availability;
-if(!av){el.innerHTML='<div class="card">Availability data unavailable right now.</div>';return;}
+if(av&&av.results&&av.results.length){el.innerHTML=`<div class="card"><h3 style="margin:4px 0">${av.title||'Schedule &amp; results'}</h3>
+<p class="small">${av.note||''}</p>
+<table><tr><th>Date</th><th>Opponent</th><th>Result</th></tr>
+${av.results.map(r=>`<tr><td>${r.date}</td><td>${r.homeAway} vs ${r.opponent}</td><td><b>${r.result}</b></td></tr>`).join('')}
+</table></div>`;}
+else if(!av){el.innerHTML='<div class="card">Availability data unavailable right now.</div>';return;}
 const icon={A:'<span class="avA" title="Available">\u2713</span>',N:'<span class="avN" title="Not available">\u2715</span>',
 NS:'<span class="avNS" title="Not sure">?</span>',IN:'<span class="avIN" title="Injured / maybe">\u25d0</span>',
 NR:'<span class="avNR" title="No response">\u2013</span>'};
